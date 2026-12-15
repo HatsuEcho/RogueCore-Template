@@ -3,6 +3,9 @@
 #include "Templates/SubclassOf.h"
 #include "GDAudio.generated.h"
 
+class USoundControlBusMix;
+class USoundMix;
+
 class AFSDReverbVolume;
 class UDynamicReverbComponent;
 class USoundAttenuation;
@@ -52,5 +55,27 @@ public:
     USoundClass* OmegaNoDuckingSoundClass;
     
     ROGUECORE_API FGDAudio();
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    USoundClass* FirstPersonFireSoundClass;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    USoundClass* ThirdPersonFireSoundClass;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TArray<USoundMix*> SingleFireMixes;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TArray<USoundMix*> AutomaticFireMixes;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TArray<USoundControlBusMix*> SingleFireControlBusMixes;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float SingleFireControlBusMixDuration;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TArray<USoundControlBusMix*> AutomaticFireControlBusMixes;
 };
 

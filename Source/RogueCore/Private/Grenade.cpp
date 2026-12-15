@@ -87,3 +87,9 @@ bool AGrenade::IsIgnoringSpawnActor() const {
     return false;
 }
 
+
+void AGrenade::OnDamagedTarget(const FBXEDamageEvent& DamageEvent, const FDamageParams& DamageParams) {
+}
+
+void AGrenade::All_PlayDamagedEnemySounds_Implementation(const TArray<FVector_NetQuantize>& Locations) {
+}

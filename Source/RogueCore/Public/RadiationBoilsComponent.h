@@ -97,5 +97,9 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float BoilSurfaceOffset;
 
+
+public:
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    int32 GetBoilCount() const;
 };
 

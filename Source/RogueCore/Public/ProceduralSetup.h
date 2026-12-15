@@ -59,8 +59,8 @@ class URoomGenerator;
 class USpecialEvent;
 class UTunnelParameters;
 
-UCLASS(Blueprintable)
-class ROGUECORE_API AProceduralSetup : public AActor {
+UCLASS(Blueprintable, MinimalAPI)
+class AProceduralSetup : public AActor {
     GENERATED_BODY()
 public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
@@ -476,5 +476,30 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     bool OverrideSpawnExitElevatorAtMineheadCalldownLocation;
 
+
+public:
+    UFUNCTION(BlueprintCallable)
+    void RunMainPassItemCallbacks();
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool RoomAdjustmentsEnabled;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float ExitElevatorLastRoomWeight;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TSubclassOf<AActor> PostProcessActorOverride;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bKeepFloatingTerrain;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bSkipEntranceTransport;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bEmptyTerrain;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bSkipResourceVeins;
 };
 

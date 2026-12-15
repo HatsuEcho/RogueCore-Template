@@ -44,10 +44,14 @@ public:
     UPrimaryMutator();
 
     UFUNCTION(BlueprintCallable, BlueprintPure)
-    TArray<URiskVector*> GetRiskVectors();
+    TArray<URiskVector*> GetRiskVectors() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     TArray<UMutator*> GetMutators();
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool Favorite;
 };
 

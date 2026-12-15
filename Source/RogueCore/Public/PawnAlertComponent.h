@@ -50,5 +50,9 @@ public:
     UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
     void AleartNearby();
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bStartsStationary;
 };
 

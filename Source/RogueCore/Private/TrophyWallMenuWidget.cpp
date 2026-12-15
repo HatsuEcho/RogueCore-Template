@@ -88,3 +88,10 @@ int32 UTrophyWallMenuWidget::ClaimAllRewards() {
 }
 
 
+
+void UTrophyWallMenuWidget::HandleTrophyGoToRunRequested(UTrophyWallBiomeCardWidget* InCard, UTrophyWallBossTrophyWidget* InTrophy) {
+}
+
+bool UTrophyWallMenuWidget::GoToTrophyRun(UBiome* InBiome, UEnemyID* InBoss) {
+    return false;
+}

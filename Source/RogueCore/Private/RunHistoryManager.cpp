@@ -36,3 +36,7 @@ void URunHistoryManager::AddCurrentRunToHistory(AFSDPlayerState* State) {
 }
 
 
+
+bool URunHistoryManager::GetParsedHistoryForPlayer(const int32 HistoryIndex, const int32 PlayerId, FParsedRunHistoryEntry& OutEntry) {
+    return false;
+}

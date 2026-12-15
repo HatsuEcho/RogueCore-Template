@@ -57,7 +57,7 @@ AResourceChunk::AResourceChunk(const FObjectInitializer& ObjectInitializer) : Su
     this->PoolGeneration = 0;
 }
 
-AResourceChunk* AResourceChunk::SpawnChunk(UObject* WorldContextObject, UResourceData* Data, float Size, FVector position) {
+AResourceChunk* AResourceChunk::SpawnChunk(UObject* WorldContextObject, UResourceData* Data, float Size, FVector position, EResourceSpawnSource SpawnSource) {
     return NULL;
 }
 
@@ -100,3 +100,9 @@ float AResourceChunk::GetFeedbackSizeFactor() const {
     return 0.0f;
 }
 
+
+void AResourceChunk::SpawnResourceLaunched(UObject* WorldContext, UResourceData* Resource, const float ResourceSize, const FVector position, const FVector Launch, bool bVelocityChange, EResourceSpawnSource SpawnSource) {
+}
+
+void AResourceChunk::SpawnChunkLaunched(UObject* WorldContextObject, UResourceData* Data, float Size, const FVector position, const FVector Launch, bool bVelocityChange, EResourceSpawnSource SpawnSource) {
+}

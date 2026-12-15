@@ -145,5 +145,12 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContext"))
     static bool AreSpecialDrinksUnlocked(UObject* WorldContext);
     
+
+public:
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    int32 GetMeritCost() const;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    int32 MeritCost;
 };
 

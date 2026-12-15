@@ -12,3 +12,7 @@ bool UTrophyWallUILibrary::FindBossDisplayInfo(const UEnemyID* InBoss, FText& Ou
 }
 
 
+
+ETrophyWallTrophyAvailability UTrophyWallUILibrary::FindTrophyRun(const UObject* WorldContext, const UTrophySheet* InSheet, const UBiome* InBiome, const UEnemyID* InBoss, FGeneratedRunForBiome& OutRun, UIntelObjective*& OutClearanceLevel) {
+    return ETrophyWallTrophyAvailability::Available;
+}

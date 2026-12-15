@@ -158,5 +158,30 @@ protected:
     UFUNCTION(BlueprintCallable, NetMulticast, Reliable)
     void All_UpdateQuestUI(UGymExerciseType* Data, int32 NewSetsRemaining);
     
+
+public:
+    UFUNCTION(BlueprintCallable)
+    void StartWorkoutOfTheDay(const int32 Seed);
+
+    UFUNCTION(BlueprintCallable)
+    void OnRepWorkoutOfTheDayCompleted();
+
+    UFUNCTION(BlueprintCallable)
+    void OnRepWorkoutOfTheDayActive();
+
+    UFUNCTION(BlueprintCallable)
+    void OnRepQuestObjectives();
+
+    UFUNCTION(BlueprintCallable, NetMulticast, Reliable)
+    void All_PlayProgramCompletedSound();
+
+    UFUNCTION(BlueprintCallable, NetMulticast, Reliable)
+    void All_ClaimWorkoutOfTheDayReward();
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, ReplicatedUsing=OnRepWorkoutOfTheDayActive, meta=(AllowPrivateAccess=true))
+    bool WorkoutOfTheDayActive;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, ReplicatedUsing=OnRepWorkoutOfTheDayCompleted, meta=(AllowPrivateAccess=true))
+    bool WorkoutOfTheDayCompleted;
 };
 

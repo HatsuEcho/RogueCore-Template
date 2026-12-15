@@ -52,5 +52,9 @@ protected:
     UFUNCTION(BlueprintCallable)
     void BindActionToKey(const FCustomKeySetting& InAction, const FKey& InKey, EKeyBindingSlot InSlot, bool SaveToDisk);
     
+
+public:
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    EKeyBindingSlot FindSlotBoundToKey(const FCustomKeySetting& Action, const FKey& Key) const;
 };
 

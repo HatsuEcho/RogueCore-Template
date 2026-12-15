@@ -107,5 +107,9 @@ public:
     bool CanCrit;
     
     ROGUECORE_API FDamageInstance();
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool StunWithoutDamage;
 };
 

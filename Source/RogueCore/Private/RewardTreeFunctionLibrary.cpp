@@ -3,18 +3,18 @@
 URewardTreeFunctionLibrary::URewardTreeFunctionLibrary() {
 }
 
-void URewardTreeFunctionLibrary::UnlockAllTreeNodes(UObject* WorldContextObject, AFSDPlayerController* Player) {
+void URewardTreeFunctionLibrary::UnlockAllTreeNodes(UObject* WorldContextObject, URewardTree* RewardTree, AFSDPlayerController* Player) {
 }
 
-bool URewardTreeFunctionLibrary::IsNodeUnlocked(UObject* WorldContext, int32 RewardTreeNodeID) {
+bool URewardTreeFunctionLibrary::IsNodeUnlocked(UObject* WorldContext, URewardTree* RewardTree, int32 RewardTreeNodeID) {
     return false;
 }
 
-bool URewardTreeFunctionLibrary::IsNodeBought(UObject* WorldContext, int32 RewardTreeNodeID) {
+bool URewardTreeFunctionLibrary::IsNodeBought(UObject* WorldContext, URewardTree* RewardTree, int32 RewardTreeNodeID) {
     return false;
 }
 
-bool URewardTreeFunctionLibrary::IsNodeBehindLock(UObject* WorldContext, int32 RewardTreeNodeID) {
+bool URewardTreeFunctionLibrary::IsNodeBehindLock(UObject* WorldContext, URewardTree* RewardTree, int32 RewardTreeNodeID) {
     return false;
 }
 
@@ -22,14 +22,14 @@ bool URewardTreeFunctionLibrary::IsLockUnlocked(UObject* InWorldContextObject, i
     return false;
 }
 
-int32 URewardTreeFunctionLibrary::GetNumberOfNodesBought(const UObject* InWorldContextObject) {
+int32 URewardTreeFunctionLibrary::GetNumberOfNodesBought(const UObject* InWorldContextObject, URewardTree* RewardTree) {
     return 0;
 }
 
 void URewardTreeFunctionLibrary::EnhancementTreeUnlockLock(UObject* InWorldContextObject, int32 InLockIndex) {
 }
 
-bool URewardTreeFunctionLibrary::BuyTreeNode(UObject* WorldContextObject, int32 RewardTreeNodeID) {
+bool URewardTreeFunctionLibrary::BuyTreeNode(UObject* WorldContextObject, URewardTree* RewardTree, int32 RewardTreeNodeID) {
     return false;
 }
 

@@ -72,5 +72,9 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsAnimating() const;
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float MissedLandingTolerance;
 };
 

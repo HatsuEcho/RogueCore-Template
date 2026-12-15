@@ -7,3 +7,9 @@ void UPendingLatentActionLibrary::WaitOneFrame(UObject* WorldContextObject, FLat
 }
 
 
+
+void UPendingLatentActionLibrary::RetriggerableDelayWithLevelTimePause(const UObject* WorldContext, const float Duration, const FLatentActionInfo LatentInfo) {
+}
+
+void UPendingLatentActionLibrary::DelayWithLevelTimePause(const UObject* WorldContext, const float Duration, const FLatentActionInfo LatentInfo) {
+}

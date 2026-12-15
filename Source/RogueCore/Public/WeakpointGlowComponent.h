@@ -69,7 +69,7 @@ public:
     
 protected:
     UFUNCTION(BlueprintCallable, NetMulticast, Unreliable)
-    void All_ShowWeakPointHit(uint8 Channel);
+    void All_ShowWeakPointHit(uint8 InChannel, int32 InBoneIndex);
     
 public:
     UFUNCTION(BlueprintCallable)

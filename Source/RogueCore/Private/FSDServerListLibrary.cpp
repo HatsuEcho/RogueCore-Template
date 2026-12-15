@@ -37,3 +37,19 @@ ERunDifficulty UFSDServerListLibrary::ConvertServerFilterRunDifficultyToRunDiffi
     return ERunDifficulty::None;
 }
 
+
+FFSDServerListFilter UFSDServerListLibrary::RemoveFilterExceptPreferences(const FFSDServerListFilter& Filter) {
+    return FFSDServerListFilter{};
+}
+
+bool UFSDServerListLibrary::HasFiltersExceptPreferences(const FFSDServerListFilter& Filter) {
+    return false;
+}
+
+FFSDServerListFilterPreferences UFSDServerListLibrary::GetFilterPreferences(const FFSDServerListFilter& Filter) {
+    return FFSDServerListFilterPreferences{};
+}
+
+FFSDServerListFilter UFSDServerListLibrary::ApplyFilterPreferences(const FFSDServerListFilter& Filter, const FFSDServerListFilterPreferences& Preferences) {
+    return FFSDServerListFilter{};
+}

@@ -17,6 +17,9 @@
 #include "Templates/SubclassOf.h"
 #include "FSDPlayerController.generated.h"
 
+class AOmegaBartender;
+class UDrinkableDataAsset;
+
 class UDamageAsset;
 
 
@@ -45,8 +48,8 @@ class UTutorialContentWidget;
 class UVanityItem;
 class UVictoryPose;
 
-UCLASS(Blueprintable)
-class ROGUECORE_API AFSDPlayerController : public AFSDPlayerControllerBase {
+UCLASS(Blueprintable, MinimalAPI)
+class AFSDPlayerController : public AFSDPlayerControllerBase {
     GENERATED_BODY()
 public:
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceivingVoiceSignature, bool, isRecieving);
@@ -354,5 +357,9 @@ public:
     UFUNCTION(BlueprintCallable, Reliable, Server)
     void Server_CastAbortVote(const bool bRestartStage);
 
+
+public:
+    UFUNCTION(BlueprintCallable, Reliable, Server)
+    void Server_OrderBarRound(AOmegaBartender* Bartender, UDrinkableDataAsset* Drink, const bool Unlocked);
 };
 

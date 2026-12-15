@@ -46,5 +46,9 @@ public:
     UFUNCTION(BlueprintCallable)
     void AddDamageNumber(float Damage, AActor* Target, bool IsWeakPoint, bool isArmor, bool isDoT, const FDamageData& Data);
     
+
+public:
+    UFUNCTION(BlueprintCallable)
+    void AddIconOnlyDamageNumber(float Damage, AActor* Target, const FDamageData& Data);
 };
 

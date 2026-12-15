@@ -6,6 +6,7 @@
 #include "HitDelegateDelegate.h"
 #include "HitscanBaseComponent.h"
 #include "IRandRange.h"
+#include "DamageInstance.h"
 #include "HitscanComponent.generated.h"
 
 class UFSDPhysicalMaterial;
@@ -105,5 +106,9 @@ protected:
     UFUNCTION(BlueprintCallable, NetMulticast, Unreliable)
     void All_ShowHit(FVector_NetQuantize Location, FVector_NetQuantizeNormal Normal, bool SpawnDecal, UFSDPhysicalMaterial* PhysMaterial);
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    TArray<FDamageInstance> DamageInstanceOverride;
 };
 

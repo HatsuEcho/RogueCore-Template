@@ -17,5 +17,7 @@ public:
 
     UAscensionCampaignRequirement();
 
+
+public:
 };
 

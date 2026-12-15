@@ -26,5 +26,9 @@ public:
     bool IsRoomID;
     
     ROGUECORE_API FPrePlacedEncounterItem();
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    bool AlignToNavigation;
 };
 

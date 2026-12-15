@@ -45,5 +45,7 @@ public:
     int32 TotalKills;
     
     ROGUECORE_API FRunSnapshotPlayer();
+
+public:
 };
 

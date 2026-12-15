@@ -192,3 +192,7 @@ void AFSDGameMode::FailMission() {
 void AFSDGameMode::AbortMission() {
 }
 
+
+bool AFSDGameMode::IsGamePausedWithReason(const EPauseReason pauseReason) const {
+    return false;
+}

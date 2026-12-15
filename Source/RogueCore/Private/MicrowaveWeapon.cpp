@@ -84,3 +84,6 @@ void AMicrowaveWeapon::All_ShowNeuroSpread_Implementation(const FVector& Locatio
 }
 
 
+
+void AMicrowaveWeapon::OnDamageTrigger(const FBXEDamageEvent& dEvent, const FDamageParams& Params) {
+}

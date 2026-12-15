@@ -7,7 +7,7 @@ FText UBXEFunctionLibrary::GetVoteOptionInstanceDescription(const FVoteOptionIns
     return FText::GetEmpty();
 }
 
-UTexture2D* UBXEFunctionLibrary::GetVoteOptionHeaderImage(const FVoteOptionInstance& VoteOptionInstance) {
+UTexture2D* UBXEFunctionLibrary::GetVoteOptionHeaderImage(const UObject* WorldContext, const FVoteOptionInstance& VoteOptionInstance) {
     return NULL;
 }
 
@@ -66,7 +66,7 @@ TArray<FBXEUnlockInstance> UBXEFunctionLibrary::SortUnlockInstances(const TArray
     return TArray<FBXEUnlockInstance>();
 }
 
-AItem* UBXEFunctionLibrary::EquipItemUnlockInFreeSlot(APlayerCharacter* Player, UBXEUnlockItem* Unlock) {
+AItem* UBXEFunctionLibrary::EquipItemUnlockInFreeSlot(APlayerCharacter* Player, UBXEUnlockItem* Unlock, const int32 RandomAttributeCount) {
     return NULL;
 }
 

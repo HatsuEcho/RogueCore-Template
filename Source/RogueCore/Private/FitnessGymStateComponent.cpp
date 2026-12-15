@@ -111,3 +111,9 @@ void UFitnessGymStateComponent::GetLifetimeReplicatedProps(TArray<FLifetimePrope
 }
 
 
+
+void UFitnessGymStateComponent::Server_StartWorkoutOfTheDay_Implementation(AOmegaBartender* Bartender) {
+}
+
+void UFitnessGymStateComponent::Client_StopExercising_Implementation() {
+}

@@ -29,5 +29,9 @@ public:
     bool bReadyForUse;
     
     ROGUECORE_API FEndMissionResult();
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool Skipped;
 };
 

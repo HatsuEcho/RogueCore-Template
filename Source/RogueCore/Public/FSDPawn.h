@@ -68,7 +68,7 @@ public:
     void SetSpawnId(const FEnemySpawnId NewId);
     
     UFUNCTION(BlueprintCallable)
-    void SetOverrideMaterial(UMaterialInterface* InOverrideMaterial);
+    void SetOverrideMaterial(UMaterialInterface* InOverrideMaterial, float InTransitionDuration);
     
     UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
     void SetOriginalMaterials();
@@ -246,5 +246,9 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     USkeletalMeshComponent* GetSkeletalMeshComponent() const;
 
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    TArray<UMaterialInterface*> FrozenMaterials;
 };
 

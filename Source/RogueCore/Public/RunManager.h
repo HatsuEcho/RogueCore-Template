@@ -22,6 +22,8 @@
 #include "EUnlockType.h"
 #include "RunManager.generated.h"
 
+class UBXEUnlockRarity;
+
 class UBXETradeManager;
 class UTeleporterManager;
 
@@ -358,10 +360,10 @@ public:
     void CheatPrintStages();
     
     UFUNCTION(BlueprintCallable)
-    bool Cheat_DroneApplyUnlock(UBXEUnlockBase* InUnlock);
+    bool Cheat_DroneApplyUnlock(const UBXEUnlockBase* Unlock, const UBXEUnlockRarity* Rarity);
     
     UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
-    void BeginNegotiation(UUnlockCollectionTag* InCollectionTag, int32 OverrideSeed);
+    bool BeginNegotiation(UUnlockCollectionTag* InCollectionTag, int32 OverrideSeed);
     
     UFUNCTION(BlueprintCallable)
     void ArtifactDispensed();
@@ -409,5 +411,9 @@ public:
     UFUNCTION(BlueprintCallable)
     void AddRerollTokens(const int32 Amount);
 
+
+public:
+    UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
+    void SetActiveRunHazard(const ERunHazard Hazard);
 };
 

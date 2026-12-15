@@ -65,6 +65,8 @@
 #include "PassivePerksSave.h"
 #include "RunSnapshot.h"
 #include "TrophyWallSave.h"
+#include "FSDServerListFilterPreferences.h"
+#include "WorkoutOfTheDaySave.h"
 #include "FSDSaveGame.generated.h"
 
 class AActor;
@@ -907,5 +909,36 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     ERunHazard GetLastSelectedRunHazard() const;
 
+
+public:
+    UFUNCTION(BlueprintCallable)
+    void SetServerListFilterPreferences(const FFSDServerListFilterPreferences& Preferences);
+
+    UFUNCTION(BlueprintCallable)
+    void SetRememberServerListFilters(const bool Remember);
+
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    FFSDServerListFilterPreferences GetServerListFilterPreferences() const;
+
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool CanRememberServerListFilters() const;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FWorkoutOfTheDaySave WorkoutOfTheDaySave;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TSet<FGuid> MinersManualUnreadEntries;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FGuid ActiveCosmeticSheetID;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TSet<FGuid> AnnouncedCosmeticSheets;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FFSDServerListFilterPreferences ServerListFilterPreferences;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool RememberServerListFilters;
 };
 

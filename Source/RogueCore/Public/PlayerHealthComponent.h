@@ -244,5 +244,12 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float MinimumRestoredHealthFraction;
 
+
+public:
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    float GetBaseMaxArmor() const;
+
+    UFUNCTION(BlueprintCallable)
+    void ClearMaxShieldOverride();
 };
 

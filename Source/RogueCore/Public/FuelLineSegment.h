@@ -80,5 +80,12 @@ private:
     UFUNCTION(BlueprintCallable)
     void CallbackCanStartNextSegmentChanged(bool InCanStart);
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bAlignToSurface;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float MinSurfaceLength;
 };
 

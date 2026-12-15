@@ -10,6 +10,8 @@
 #include "EUpdateDamageNumberColor.h"
 #include "ReflectionTraceResult.h"
 #include "StackingDamageNumberSource.h"
+#include "BXEDamageEvent.h"
+#include "DamageParams.h"
 #include "HeavyParticleCannon.generated.h"
 
 class AActor;
@@ -212,5 +214,9 @@ public:
     UFUNCTION(BlueprintCallable)
     EUpdateDamageNumberColor GetColorBehaviour() const override PURE_VIRTUAL(GetColorBehaviour, return EUpdateDamageNumberColor::ENormal;);
     
+
+public:
+    UFUNCTION(BlueprintCallable)
+    void OnDamageTrigger(const FBXEDamageEvent& dEvent, const FDamageParams& Params);
 };
 

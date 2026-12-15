@@ -75,3 +75,7 @@ void ASplinePlant::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLife
 }
 
 
+
+bool ASplinePlant::HasEndSegmentMeshSet() const {
+    return false;
+}

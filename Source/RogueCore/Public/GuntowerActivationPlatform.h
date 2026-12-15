@@ -134,5 +134,7 @@ public:
     UFUNCTION(BlueprintCallable)
     void AssignModule(AGuntowerModule* towerModule);
     
+
+public:
 };
 

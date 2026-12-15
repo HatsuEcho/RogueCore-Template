@@ -4,6 +4,8 @@
 #include "Blueprint/UserWidget.h"
 #include "TrophyWallCountRewardWidget.generated.h"
 
+class UWidget;
+
 class UReward;
 class UTrophySheet;
 class UTrophyWallCountRewardWidget;
@@ -92,5 +94,18 @@ public:
     UFUNCTION(BlueprintCallable)
     bool ClaimReward();
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float ClaimableGlowSpinSpeed;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, Transient, meta=(AllowPrivateAccess=true))
+    UWidget* ClaimableGlow;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, Transient, meta=(AllowPrivateAccess=true))
+    UWidget* ClaimableGlowClockwise;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, Transient, meta=(AllowPrivateAccess=true))
+    UWidget* ClaimableGlowCounterClockwise;
 };
 

@@ -14,5 +14,9 @@ public:
 public:
     UNegotiationRarityModifierMutator();
 
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float RerollHigherRarityChanceMultiplier;
 };
 

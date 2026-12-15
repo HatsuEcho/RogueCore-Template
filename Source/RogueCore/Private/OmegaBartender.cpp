@@ -40,7 +40,7 @@ void AOmegaBartender::SetSpecialOrder(UDrinkableDataAsset* Order) {
 void AOmegaBartender::SetNextOrder(UDrinkableDataAsset* Drink, bool IgnoreCheck, bool OnlySet) {
 }
 
-void AOmegaBartender::SetMug(ADrinkableActor* Mug, int32 Index) {
+void AOmegaBartender::SetMug(ADrinkableActor* Mug, const int32 Index) {
 }
 
 void AOmegaBartender::Server_PlayerSaluted_Implementation() {
@@ -122,7 +122,7 @@ void AOmegaBartender::CancelQuest() {
 void AOmegaBartender::All_MugFilled_Implementation(int32 Index) {
 }
 
-void AOmegaBartender::All_ChangeMugSlot_Implementation(int32 Index, bool Empty) {
+void AOmegaBartender::All_ChangeMugSlot_Implementation(const int32 Index, const bool Empty) {
 }
 
 void AOmegaBartender::AddPlayerInside(APlayerCharacter* Player) {
@@ -144,6 +144,14 @@ void AOmegaBartender::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutL
     DOREPLIFETIME(AOmegaBartender, DrinkAmount);
     DOREPLIFETIME(AOmegaBartender, BartenderAnimationState);
     DOREPLIFETIME(AOmegaBartender, QuestAccepted);
+    DOREPLIFETIME(AOmegaBartender, WorkoutOfTheDaySeed);
 }
 
 
+
+bool AOmegaBartender::IsOrderUnlocked() const {
+    return false;
+}
+
+void AOmegaBartender::AcceptWorkoutOfTheDay(const int32 Seed) {
+}

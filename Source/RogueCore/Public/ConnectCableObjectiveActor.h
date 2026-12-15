@@ -96,5 +96,9 @@ public:
     UFUNCTION(BlueprintCallable)
     void SetObjectiveCompleted();
 
+
+public:
+    UFUNCTION(BlueprintCallable)
+    void ReserveGeneratorPlacements();
 };
 

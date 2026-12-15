@@ -26,5 +26,15 @@ protected:
 public:
     USurfacePlacerAggregator(const FObjectInitializer& ObjectInitializer);
 
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float GroundSearchDepth;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float UprightSurfaceAngle;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bUprightWhenInvalid;
 };
 

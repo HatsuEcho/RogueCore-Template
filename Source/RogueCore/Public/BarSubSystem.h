@@ -102,5 +102,12 @@ public:
     UFUNCTION(BlueprintCallable, meta=(WorldContext="InWorldContextObject"))
     static void AddCalories(const UObject* InWorldContextObject, int32 Amount);
     
+
+public:
+    UFUNCTION(BlueprintCallable, meta=(WorldContext="InWorldContextObject"))
+    static bool TryPayForBeer(UObject* InWorldContextObject, UDrinkableDataAsset* Drink);
+
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="InWorldContextObject"))
+    static int32 GetMerits(const UObject* InWorldContextObject);
 };
 

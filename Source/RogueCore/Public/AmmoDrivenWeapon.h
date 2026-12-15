@@ -520,5 +520,15 @@ public:
     UFUNCTION(BlueprintCallable, NetMulticast, Reliable)
     void All_StopCyclicalReloadAnim();
 
+
+public:
+    UFUNCTION(BlueprintCallable, Reliable, Server)
+    void Server_DumpHeat();
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bUseFireSoundMixes;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float ManualHeatDumpCoolingScale;
 };
 

@@ -36,3 +36,7 @@ TArray<APlayerCharacter*> UUnlockLogicLibrary::FindAlivePlayersInRange(const UOb
 }
 
 
+
+TArray<AFSDPawn*> UUnlockLogicLibrary::FindClosestDamageableEnemiesInRange(const UObject* WorldContext, const FVector Center, const float Radius, const int32 MaximumCount, const TArray<AActor*>& ActorsToIgnore) {
+    return TArray<AFSDPawn*>();
+}

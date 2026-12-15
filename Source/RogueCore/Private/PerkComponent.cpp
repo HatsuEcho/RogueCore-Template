@@ -114,6 +114,7 @@ void UPerkComponent::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLi
     DOREPLIFETIME(UPerkComponent, CustomPerks);
     DOREPLIFETIME(UPerkComponent, ActivePerks);
     DOREPLIFETIME(UPerkComponent, PassivePerks);
+    DOREPLIFETIME(UPerkComponent, DeckPerks);
 }
 
 
@@ -125,3 +126,10 @@ TArray<UPerkAsset*> UPerkComponent::GetPassivePerks() const {
     return TArray<UPerkAsset*>();
 }
 
+
+void UPerkComponent::SetDeckPerks(const TArray<UPerkAsset*>& NewDeckPerks) {
+}
+
+TArray<UPerkAsset*> UPerkComponent::GetDeckPerks() const {
+    return TArray<UPerkAsset*>();
+}

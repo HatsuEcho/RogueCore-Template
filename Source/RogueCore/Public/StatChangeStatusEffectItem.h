@@ -38,5 +38,9 @@ public:
     UFUNCTION(BlueprintCallable)
     static UStatChangeStatusEffectItem* AddStatToStatusEffect(UStatusEffect* StatusEffect, UPawnStat* StatToAdd, const float StatValue);
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool AllowStatStacking;
 };
 

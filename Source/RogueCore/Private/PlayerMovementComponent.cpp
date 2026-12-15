@@ -33,3 +33,11 @@ FVector UPlayerMovementComponent::GetLastGroundedLocation() const {
     return FVector{};
 }
 
+
+bool UPlayerMovementComponent::IsSlamming() const {
+    return false;
+}
+
+bool UPlayerMovementComponent::CanSlam() const {
+    return false;
+}

@@ -385,5 +385,9 @@ public:
     UFUNCTION(BlueprintCallable)
     void OnRep_TargetLocation();
 
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float MinimumDistanceFromCarriables;
 };
 

@@ -18,5 +18,7 @@ public:
     int32 SlotIndex;
     
     ROGUECORE_API FSplineTrailMaterial();
+
+public:
 };
 

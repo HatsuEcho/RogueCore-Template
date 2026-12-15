@@ -260,5 +260,11 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     UBoxComponent* GetDwarfCheckerBox() const;
 
+
+public:
+    DECLARE_DYNAMIC_MULTICAST_DELEGATE(FTransportMovedDelegate);
+
+    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FTransportMovedDelegate OnTransportMoved;
 };
 

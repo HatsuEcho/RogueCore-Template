@@ -68,5 +68,12 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     float GetCurveYaw() const;
     
+
+public:
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsRotatingRight() const;
+
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsRotatingLeft() const;
 };
 

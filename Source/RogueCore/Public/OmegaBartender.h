@@ -157,7 +157,7 @@ public:
     
 protected:
     UFUNCTION(BlueprintCallable)
-    void SetMug(ADrinkableActor* Mug, int32 Index);
+    void SetMug(ADrinkableActor* Mug, const int32 Index);
     
     UFUNCTION(BlueprintCallable, Reliable, Server)
     void Server_PlayerSaluted();
@@ -259,7 +259,7 @@ protected:
     void All_MugFilled(int32 Index);
     
     UFUNCTION(BlueprintCallable, NetMulticast, Reliable)
-    void All_ChangeMugSlot(int32 Index, bool Empty);
+    void All_ChangeMugSlot(const int32 Index, const bool Empty);
     
 public:
     UFUNCTION(BlueprintCallable)
@@ -272,5 +272,26 @@ protected:
     UFUNCTION(BlueprintCallable)
     void AcceptQuest(UDrinkableDataAsset* QuestDrink);
     
+
+public:
+    DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FWorkoutOfTheDayAcceptedDelegate, int32, Seed);
+
+    UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
+    void NotifyWorkoutOfTheDayCompleted();
+
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsOrderUnlocked() const;
+
+    UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
+    void AcceptWorkoutOfTheDay(const int32 Seed);
+
+    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FWorkoutOfTheDayAcceptedDelegate OnWorkoutOfTheDayAccepted;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float LicenceServeDelaySeconds;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, meta=(AllowPrivateAccess=true))
+    int32 WorkoutOfTheDaySeed;
 };
 

@@ -52,3 +52,6 @@ void AConnectCableObjectiveActor::GetLifetimeReplicatedProps(TArray<FLifetimePro
 void AConnectCableObjectiveActor::SetObjectiveCompleted() {
 }
 
+
+void AConnectCableObjectiveActor::ReserveGeneratorPlacements() {
+}

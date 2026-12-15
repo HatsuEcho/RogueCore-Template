@@ -222,3 +222,6 @@ void AAmmoDrivenWeapon::Server_StopCyclicalReloadAnim_Implementation() {
 void AAmmoDrivenWeapon::All_StopCyclicalReloadAnim_Implementation() {
 }
 
+
+void AAmmoDrivenWeapon::Server_DumpHeat_Implementation() {
+}

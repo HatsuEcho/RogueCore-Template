@@ -336,5 +336,21 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool CanDropItem(AItem* Item);
 
+
+public:
+    UFUNCTION(BlueprintCallable)
+    void SwapItemSlots(const int32 SlotA, const int32 SlotB);
+
+    UFUNCTION(BlueprintCallable, Reliable, Server)
+    void Server_SwapItemSlots(const int32 SlotA, const int32 SlotB);
+
+    UFUNCTION(BlueprintCallable, Client, Reliable)
+    void Client_SetItemSlot(const int32 Slot, const FItemSlot& Content, AActor* SelectableActor);
+
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool CanSwapItemSlots(const int32 SlotA, const int32 SlotB) const;
+
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool CanReorderItemSlots() const;
 };
 

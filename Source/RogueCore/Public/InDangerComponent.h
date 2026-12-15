@@ -37,5 +37,9 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool GetIsActive() const;
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool ScaleThresholdWithEnemyHealth;
 };
 

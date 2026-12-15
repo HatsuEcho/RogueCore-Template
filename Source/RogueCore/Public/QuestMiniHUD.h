@@ -4,6 +4,8 @@
 #include "QuestObjective.h"
 #include "QuestMiniHUD.generated.h"
 
+class UTextBlock;
+
 class UGymExerciseType;
 class UTexture2D;
 
@@ -31,5 +33,15 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
     void RemoveDrink();
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
+    UTextBlock* QuestTitleLabel;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
+    UTextBlock* QuestCompletedLabel;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FText WorkoutOfTheDayTitle;
 };
 

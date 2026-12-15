@@ -36,3 +36,7 @@ TArray<UPrimaryMutator*> UAlterationWheel::GetAlterations() const {
 }
 
 
+
+int32 UAlterationWheel::GetHighlightedIndex() const {
+    return 0;
+}

@@ -23,5 +23,9 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static FRunCreationParameters ApplyStageSeed(const FRunCreationParameters& CreationParameters, const FString& SeedString);
     
+
+public:
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static FString RemoveRiskVectors(const FString& SeedString);
 };
 

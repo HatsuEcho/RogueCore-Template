@@ -28,7 +28,7 @@ public:
     void StopCategory(UMusicCategory* Category);
     
     UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
-    void StopAllMusic();
+    void StopAllMusic(UMusicCategory* ExcludeCategory);
     
     UFUNCTION(BlueprintCallable)
     void SetIsPaused(bool IsPaused);

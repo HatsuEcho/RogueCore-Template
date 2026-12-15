@@ -2,6 +2,7 @@
 #include "CoreMinimal.h"
 #include "CharacterServerBuildData.h"
 #include "RunHistoryDamageData.h"
+#include "RunHistoryBasicCharacterStats.h"
 #include "RunHistoryServerEntry.generated.h"
 
 USTRUCT(BlueprintType)
@@ -18,5 +19,9 @@ public:
     bool MissionSuccess;
     
     FRunHistoryServerEntry();
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TArray<FRunHistoryBasicCharacterStats> BasicCharacterStats;
 };
 

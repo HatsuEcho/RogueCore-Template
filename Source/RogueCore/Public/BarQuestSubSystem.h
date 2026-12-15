@@ -38,5 +38,12 @@ public:
     UFUNCTION(BlueprintCallable)
     void AddQuestMiniHUD(UQuestMiniHUD* HUD);
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    TArray<FQuestObjective> ShownObjectives;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    UTexture2D* ShownQuestIcon;
 };
 

@@ -20,3 +20,7 @@ FRunCreationParameters UStageSeedLibrary::ApplyStageSeed(const FRunCreationParam
 }
 
 
+
+FString UStageSeedLibrary::RemoveRiskVectors(const FString& SeedString) {
+    return TEXT("");
+}

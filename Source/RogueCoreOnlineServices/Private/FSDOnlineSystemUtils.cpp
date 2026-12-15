@@ -25,6 +25,10 @@ FText UFSDOnlineSystemUtils::OnlinePlayBlockReasonToString(EBlueprintablePrivile
     return FText::GetEmpty();
 }
 
+bool UFSDOnlineSystemUtils::IsCheatTerminalBranch() {
+    return false;
+}
+
 FString UFSDOnlineSystemUtils::GetPlatformBranchName() {
     return TEXT("");
 }

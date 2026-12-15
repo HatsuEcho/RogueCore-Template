@@ -200,5 +200,9 @@ private:
     UFUNCTION(BlueprintCallable, NetMulticast, Reliable)
     void AllRagdoll(const FVector_NetQuantize& Impulse, const FVector_NetQuantize& Location, int32 BoneIndex);
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float DeathDurationDeviation;
 };
 

@@ -67,5 +67,9 @@ public:
     
 
     // Fix for true pure virtual functions not being implemented
+
+public:
+    UFUNCTION(BlueprintCallable)
+    void OnRep_NumericalUpgrades();
 };
 

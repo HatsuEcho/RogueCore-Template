@@ -100,6 +100,26 @@ void AFitnessGym::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifet
     
     DOREPLIFETIME(AFitnessGym, QuestObjectives);
     DOREPLIFETIME(AFitnessGym, CurrentDrinkQuest);
+    DOREPLIFETIME(AFitnessGym, WorkoutOfTheDayActive);
+    DOREPLIFETIME(AFitnessGym, WorkoutOfTheDayCompleted);
 }
 
 
+
+void AFitnessGym::StartWorkoutOfTheDay(const int32 Seed) {
+}
+
+void AFitnessGym::OnRepWorkoutOfTheDayCompleted() {
+}
+
+void AFitnessGym::OnRepWorkoutOfTheDayActive() {
+}
+
+void AFitnessGym::OnRepQuestObjectives() {
+}
+
+void AFitnessGym::All_PlayProgramCompletedSound_Implementation() {
+}
+
+void AFitnessGym::All_ClaimWorkoutOfTheDayReward_Implementation() {
+}

@@ -4,7 +4,10 @@
 #include "ParsedRunHistoryCharacterData.h"
 #include "ParsedRunHistoryEntry.h"
 #include "RunHistoryBasicCharacterStats.h"
+#include "RunHistoryBasicCooperStats.h"
 #include "RunHistoryLibrary.generated.h"
+
+class UObject;
 
 UCLASS(Blueprintable)
 class ROGUECORE_API URunHistoryLibrary : public UBlueprintFunctionLibrary {
@@ -21,5 +24,9 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static FRunHistoryBasicCharacterStats FindRunHistoryBasicCharacterStat(const TArray<FRunHistoryBasicCharacterStats>& Stats, const int32 PlayerId, bool& WasFound);
     
+
+public:
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContextObject"))
+    static FRunHistoryBasicCooperStats GetCurrentRunCooperStats(const UObject* WorldContextObject);
 };
 

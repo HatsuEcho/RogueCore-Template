@@ -145,3 +145,7 @@ void URunContinuationSubsystem::CancelMigration() {
 }
 
 
+
+bool URunContinuationSubsystem::IsMigrationWaitingForConnection() const {
+    return false;
+}

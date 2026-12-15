@@ -1,6 +1,7 @@
 #pragma once
 #include "CoreMinimal.h"
 //CROSS-MODULE INCLUDE V2: -ModuleName=Engine -ObjectName=ActorComponent -FallbackName=ActorComponent
+#include "PloverAttachInfo.h"
 #include "PloverAttachmentComponent.generated.h"
 
 class AFSDPawn;
@@ -35,5 +36,21 @@ public:
     UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
     bool AttachToTarget(AFSDPawn* Target);
     
+
+public:
+    UFUNCTION(BlueprintCallable)
+    void OnRep_AttachInfo();
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, ReplicatedUsing=OnRep_AttachInfo, meta=(AllowPrivateAccess=true))
+    FPloverAttachInfo AttachInfo;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float SurfaceOffset;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float ApproachConeHalfAngle;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float MinimumAttachHeightFraction;
 };
 

@@ -122,5 +122,21 @@ public:
     UFUNCTION(BlueprintCallable)
     void AbortActiveCampaign();
     
+
+public:
+    UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContext"))
+    static void RequestLookAtRun(const UObject* WorldContext, const FGeneratedRunForBiome& GeneratedRun);
+
+    UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContext"))
+    static bool LookAtRequestedRun(const UObject* WorldContext, const int32 MapSeed, ERunDepth& RunDepth, const bool bOpenRun);
+
+    UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContext"))
+    static bool LookAtPlanetMapRun(const UObject* WorldContext, const FGeneratedRunForBiome& GeneratedRun, const int32 MapSeed, const bool bOpenRun);
+
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContext"))
+    static bool HasRequestedRun(const UObject* WorldContext);
+
+    UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContext"))
+    static bool GetRequestedRunDepth(const UObject* WorldContext, ERunDepth& RunDepth);
 };
 

@@ -19,7 +19,7 @@ public:
 
 private:
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="InWorldContext"))
-    static bool IsPerClassRewardBought(const UObject* InWorldContext, const UCosmeticSheet* InCosmeticSheet, int32 InRewardTreeNodeID, const UPlayerCharacterID* InPlayerCharacterID);
+    static bool IsPerClassRewardBought(const UObject* InWorldContext, const URewardTree* InCosmeticSheet, int32 InRewardTreeNodeID, const UPlayerCharacterID* InPlayerCharacterID);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="InWorldContext"))
     static bool IsNodeUnlocked(const UObject* InWorldContext, const UCosmeticSheet* InCosmeticSheet, int32 InRewardTreeNodeID);
@@ -28,14 +28,21 @@ private:
     static bool IsNodeBought(const UObject* InWorldContext, const UCosmeticSheet* InCosmeticSheet, int32 InRewardTreeNodeID);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="InWorldContext"))
-    static int32 GetNumberOfPerClassBought(const UObject* InWorldContext, const UCosmeticSheet* InCosmeticSheet, int32 InRewardTreeNodeID);
+    static int32 GetNumberOfPerClassBought(const UObject* InWorldContext, const URewardTree* InCosmeticSheet, int32 InRewardTreeNodeID);
     
     UFUNCTION(BlueprintCallable, meta=(WorldContext="InWorldContext"))
-    static bool BuyCosmeticTreeNode(UObject* InWorldContext, const UCosmeticSheet* InCosmeticSheet, int32 InRewardTreeNodeID, UPlayerCharacterID* InOptionalPerClassUnlockPlayerCharacterID);
+    static bool BuyCosmeticTreeNode(UObject* InWorldContext, const URewardTree* InCosmeticSheet, int32 InRewardTreeNodeID, UPlayerCharacterID* InOptionalPerClassUnlockPlayerCharacterID);
     
 public:
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContext"))
     static bool CanBuyAnyActiveSheetNode(const UObject* WorldContext);
 
+
+public:
+    UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContext"))
+    static bool TakeSheetToAnnounce(const UObject* WorldContext, URewardTree*& SheetToAnnounce);
+
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContext"))
+    static bool IsSheetUnlocked(const UObject* WorldContext, const URewardTree* CosmeticSheet);
 };
 

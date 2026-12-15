@@ -67,3 +67,6 @@ void AFlameThrowerItem::All_FlameFeedback_Implementation(FVector_NetQuantize Loc
 }
 
 
+
+void AFlameThrowerItem::OnDamageTrigger(const FBXEDamageEvent& dEvent, const FDamageParams& Params) {
+}

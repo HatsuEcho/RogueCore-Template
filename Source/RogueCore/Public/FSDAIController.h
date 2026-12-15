@@ -6,6 +6,7 @@
 #include "BoolDelegateDelegate.h"
 #include "DelegateDelegate.h"
 #include "MessageBehaviorTreeDelegate.h"
+#include "EEnemyAlertState.h"
 #include "FSDAIController.generated.h"
 
 class AFSDPawn;
@@ -88,5 +89,9 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     AFSDPawn* GetFSDPawn() const;
 
+
+public:
+    UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable, BlueprintPure)
+    EEnemyAlertState GetAlertState() const;
 };
 

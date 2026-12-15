@@ -4,6 +4,8 @@
 #include "Kismet/BlueprintFunctionLibrary.h"
 #include "PerkLibrary.generated.h"
 
+class UPlayerCharacterID;
+
 class UDamageTag;
 class UObject;
 class UPawnStat;
@@ -89,5 +91,15 @@ public:
     UFUNCTION(BlueprintCallable)
     static float GetDamageTagModificationFromPerk(UDamageTag* InTag, UPerkAsset* Perk);
 
+
+public:
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static TArray<UPawnStat*> GetModifiedPawnStatsFromPerk(const UPerkAsset* Perk);
+
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContext"))
+    static TArray<UPerkAsset*> GetEquippedDeckPerks(const UObject* WorldContext, UPlayerCharacterID* CharacterID);
+
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static TArray<UPerkAsset*> GetActiveDeckPerks(const AActor* Character);
 };
 

@@ -3,6 +3,7 @@
 //CROSS-MODULE INCLUDE V2: -ModuleName=CoreUObject -ObjectName=Object -FallbackName=Object
 #include "EProceduralDistanceLength.h"
 #include "RoomSelectionQuery.h"
+#include "GameplayTagContainer.h"
 #include "MissionDNA.generated.h"
 
 class UStageComplexity;
@@ -63,5 +64,9 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     TArray<EProceduralDistanceLength> GetAllowedTunnelLengths() const;
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FGameplayTagQuery TunnelConstructionQuery;
 };
 

@@ -3,6 +3,7 @@
 #include "HitscanBaseComponent.h"
 #include "MultiHitScanHits.h"
 #include "OnHitDelegateDelegate.h"
+#include "DamageInstance.h"
 #include "CapsuleHitscanComponent.generated.h"
 
 class AActor;
@@ -55,5 +56,9 @@ protected:
     UFUNCTION(BlueprintCallable, NetMulticast, Unreliable)
     void All_ShowHit(const FMultiHitScanHits& hitResults);
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    TArray<FDamageInstance> damageInstances;
 };
 

@@ -24,6 +24,12 @@ void UBXEGameStateComponent::GetLifetimeReplicatedProps(TArray<FLifetimeProperty
     
     DOREPLIFETIME(UBXEGameStateComponent, RunState);
     DOREPLIFETIME(UBXEGameStateComponent, RunStatistics);
+    DOREPLIFETIME(UBXEGameStateComponent, ElevatorCableLightMaterial);
+    DOREPLIFETIME(UBXEGameStateComponent, ElevatorCableLightColor);
+    DOREPLIFETIME(UBXEGameStateComponent, HasElevatorCableLightColor);
 }
 
 
+
+void UBXEGameStateComponent::OnRepElevatorCableLights() {
+}

@@ -7,6 +7,8 @@
 #include "EInputKeys.h"
 #include "DroneUseComponent.generated.h"
 
+class USoundBase;
+
 class APlayerCharacter;
 class UDialogDataAsset;
 class UPawnStat;
@@ -80,5 +82,9 @@ public:
     UFUNCTION(BlueprintCallable)
     void BeginUse();
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    USoundBase* CooperImpactSound;
 };
 

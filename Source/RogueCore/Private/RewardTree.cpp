@@ -24,3 +24,7 @@ UResourceData* URewardTree::GetBuyToken() const {
     return NULL;
 }
 
+
+int32 URewardTree::GetTotalTokenCost() const {
+    return 0;
+}

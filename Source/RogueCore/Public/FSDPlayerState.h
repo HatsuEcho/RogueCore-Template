@@ -110,7 +110,7 @@ protected:
     
 private:
     UFUNCTION(BlueprintCallable, Reliable, Server)
-    void ServerInitializePerks(const TArray<UPerkAsset*>& ClassPerks, const TArray<UPerkAsset*>& Enhancements);
+    void ServerInitializePerks(const TArray<UPerkAsset*>& ClassPerks, const TArray<UPerkAsset*>& Enhancements, const TArray<UPerkAsset*>& PassivePerks, const TArray<UPerkAsset*>& DeckPerks);
     
 protected:
     UFUNCTION(BlueprintCallable, Reliable, Server)
@@ -326,5 +326,9 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     UBXETradeParticipantComponent* GetBXETradeParticipant() const;
 
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    bool bIsEscapeMenuOpen;
 };
 

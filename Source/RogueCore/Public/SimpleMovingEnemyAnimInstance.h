@@ -43,5 +43,15 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsNotMoving() const;
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    float HorizontalAngleSpeed;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    float HorizontalSpeedFraction;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    float VerticalSpeedFraction;
 };
 

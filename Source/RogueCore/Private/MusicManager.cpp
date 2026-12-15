@@ -12,7 +12,7 @@ void UMusicManager::StopHandle(FMusicHandle Handle) {
 void UMusicManager::StopCategory(UMusicCategory* Category) {
 }
 
-void UMusicManager::StopAllMusic() {
+void UMusicManager::StopAllMusic(UMusicCategory* ExcludeCategory) {
 }
 
 void UMusicManager::SetIsPaused(bool IsPaused) {

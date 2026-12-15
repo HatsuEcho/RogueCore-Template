@@ -22,5 +22,9 @@ public:
 
     USpawnSettings();
 
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, EditFixedSize, meta=(AllowPrivateAccess=true))
+    UNiagaraSystem* SpawnEffect;
 };
 

@@ -30,3 +30,7 @@ void UInputCaptureWidget::BindActionToKey(const FCustomKeySetting& InAction, con
 }
 
 
+
+EKeyBindingSlot UInputCaptureWidget::FindSlotBoundToKey(const FCustomKeySetting& Action, const FKey& Key) const {
+    return EKeyBindingSlot::Primary;
+}

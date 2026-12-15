@@ -10,7 +10,13 @@
 #include "ExpeniteEventMinersManual.h"
 #include "ManualSingleStepDescription.h"
 #include "Templates/SubclassOf.h"
+#include "BXEUnlockInstance.h"
+#include "EMinersManualSection.h"
+#include "UnlockWithRarityIdentifier.h"
 #include "MinersManual.generated.h"
+
+class UBXEUnlockBase;
+class UBXEUnlockCategory;
 
 class UBXEBlueprintControlledObjective;
 class UBXEUnlockItem;
@@ -179,5 +185,27 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static FText FindDescriptionFromDamageType(const FDamageTypeDescription& DamageType);
     
+
+public:
+    UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContext"))
+    static void MarkEntryRead(const UObject* WorldContext, const UObject* Entry);
+
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContext"))
+    static bool IsUnlockDiscovered(const UObject* WorldContext, const FBXEUnlockInstance& Unlock);
+
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContext"))
+    static bool IsEntryUnread(const UObject* WorldContext, const UObject* Entry);
+
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContext"))
+    bool HasUnreadEntries(const UObject* WorldContext, const EMinersManualSection Section) const;
+
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    TArray<FUnlockWithRarityIdentifier> GetUpgradePageUnlocks() const;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TArray<UBXEUnlockCategory*> UpgradeFilterCategories;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TArray<UBXEUnlockBase*> SkipRewards;
 };
 

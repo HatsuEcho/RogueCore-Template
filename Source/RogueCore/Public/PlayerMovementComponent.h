@@ -86,5 +86,20 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     FVector GetLastGroundedLocation() const;
 
+
+public:
+    DECLARE_DYNAMIC_MULTICAST_DELEGATE(FSlamImpactDelegate);
+
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsSlamming() const;
+
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool CanSlam() const;
+
+    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FSlamImpactDelegate OnSlamImpact;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float SlamTapMaximumDuration;
 };
 

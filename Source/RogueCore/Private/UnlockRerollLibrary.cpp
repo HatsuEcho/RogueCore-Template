@@ -40,3 +40,7 @@ bool UUnlockRerollLibrary::ApplyPlayerUnlock(AFSDPlayerState* Player, const FBXE
 }
 
 
+
+int32 UUnlockRerollLibrary::GetAffordableHealthBoostCount(const FUnlockRerollSettings& Settings, const AFSDPlayerState* Player) {
+    return 0;
+}

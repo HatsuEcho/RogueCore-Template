@@ -33,3 +33,7 @@ void UPawnStatsComponent::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& 
 }
 
 
+
+FText UPawnStatsComponent::GetFormattedStatValue(const UPawnStat* Stat) const {
+    return FText::GetEmpty();
+}

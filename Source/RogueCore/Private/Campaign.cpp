@@ -25,7 +25,7 @@ bool UCampaign::IsComplete() const {
     return false;
 }
 
-bool UCampaign::IsCampaignComplete(UObject* WorldContext, TSubclassOf<UCampaign> Campaign) {
+bool UCampaign::IsCampaignComplete(const UObject* WorldContext, const TSubclassOf<UCampaign> Campaign) {
     return false;
 }
 

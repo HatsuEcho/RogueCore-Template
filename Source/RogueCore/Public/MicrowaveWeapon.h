@@ -13,7 +13,11 @@
 #include "MultiHitScanHits.h"
 #include "MultiHitscanHit.h"
 #include "Templates/SubclassOf.h"
+#include "BXEDamageEvent.h"
+#include "DamageParams.h"
 #include "MicrowaveWeapon.generated.h"
+
+class UDamageAsset;
 
 class AActor;
 class ABoil;
@@ -221,5 +225,18 @@ protected:
     UFUNCTION(BlueprintCallable, NetMulticast, Unreliable)
     void All_ShowNeuroSpread(const FVector& Location);
     
+
+public:
+    UFUNCTION(BlueprintCallable)
+    void OnDamageTrigger(const FBXEDamageEvent& dEvent, const FDamageParams& Params);
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    UDamageAsset* ExplodingTargetsDamageAsset;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    UDamageAsset* RadiantSuperheaterHeatDamageAsset;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    UDamageAsset* RadiantSuperheaterFrostShockDamageAsset;
 };
 

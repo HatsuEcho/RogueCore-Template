@@ -146,5 +146,7 @@ protected:
     UFUNCTION(BlueprintCallable)
     void AnimationSequenceDone();
     
+
+public:
 };
 

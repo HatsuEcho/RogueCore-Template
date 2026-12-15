@@ -37,5 +37,9 @@ public:
     UFUNCTION(BlueprintCallable)
     void AddBlockers(AProceduralSetup* ProceduralSetup, const FTransform& Transform);
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bRemoveBlockerAfterPass;
 };
 

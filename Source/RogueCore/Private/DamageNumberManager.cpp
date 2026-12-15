@@ -19,3 +19,6 @@ void UDamageNumberManager::AddDamageNumber(float Damage, AActor* Target, bool Is
 }
 
 
+
+void UDamageNumberManager::AddIconOnlyDamageNumber(float Damage, AActor* Target, const FDamageData& Data) {
+}

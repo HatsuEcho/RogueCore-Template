@@ -13,7 +13,7 @@ void UBXEPlayerStateComponent::SetUnlocksInBugReporter() {
 void UBXEPlayerStateComponent::Server_SetStartLoadout_Implementation(const FBXEStartLoadout& InLoadout) {
 }
 
-void UBXEPlayerStateComponent::Server_ReadyUp_SetIsReady_Implementation() {
+void UBXEPlayerStateComponent::Server_ReadyUp_SetIsReady_Implementation(const bool IsReady) {
 }
 
 void UBXEPlayerStateComponent::Server_ApplyUnlocksToPlayer_Implementation(const TArray<FBXEUnlockInstance>& inUnlocks, const FItemSlotIndex InSlot) {
@@ -48,7 +48,7 @@ UBXEPlayerStateComponent* UBXEPlayerStateComponent::GetLocalBXEPlayerState(const
     return NULL;
 }
 
-TArray<FBXEUnlockInstance> UBXEPlayerStateComponent::GetCurrentUnlocks(UObject* WorldContext) const {
+TArray<FBXEUnlockInstance> UBXEPlayerStateComponent::GetCurrentUnlocks(const UObject* WorldContext) const {
     return TArray<FBXEUnlockInstance>();
 }
 
@@ -82,7 +82,7 @@ TArray<UBXEUnlockCollection*> UBXEPlayerStateComponent::Cheat_GatherNegotiationC
     return TArray<UBXEUnlockCollection*>();
 }
 
-void UBXEPlayerStateComponent::Cheat_ApplyUnlockToPlayer_Implementation(UBXEUnlockBase* InUnlock, FItemSlotIndex InSlot, const TArray<UBXEAttributeUnlock*>& Attributes) {
+void UBXEPlayerStateComponent::Cheat_ApplyUnlockToPlayer_Implementation(UBXEUnlockBase* InUnlock, UBXEUnlockRarity* UnlockRarity, FItemSlotIndex InSlot, const TArray<UBXEAttributeUnlock*>& Attributes) {
 }
 
 void UBXEPlayerStateComponent::Cheat_ApplyParsedBuildToPlayer_Implementation(const FBXEImportedBuild& Build, bool bReplaceExisting) {

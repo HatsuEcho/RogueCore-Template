@@ -77,3 +77,22 @@ void UCampaignSubsystem::AbortActiveCampaign() {
 }
 
 
+
+void UCampaignSubsystem::RequestLookAtRun(const UObject* WorldContext, const FGeneratedRunForBiome& GeneratedRun) {
+}
+
+bool UCampaignSubsystem::LookAtRequestedRun(const UObject* WorldContext, const int32 MapSeed, ERunDepth& RunDepth, const bool bOpenRun) {
+    return false;
+}
+
+bool UCampaignSubsystem::LookAtPlanetMapRun(const UObject* WorldContext, const FGeneratedRunForBiome& GeneratedRun, const int32 MapSeed, const bool bOpenRun) {
+    return false;
+}
+
+bool UCampaignSubsystem::HasRequestedRun(const UObject* WorldContext) {
+    return false;
+}
+
+bool UCampaignSubsystem::GetRequestedRunDepth(const UObject* WorldContext, ERunDepth& RunDepth) {
+    return false;
+}

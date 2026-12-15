@@ -23,6 +23,10 @@ void UPloverAttachmentComponent::GetLifetimeReplicatedProps(TArray<FLifetimeProp
     Super::GetLifetimeReplicatedProps(OutLifetimeProps);
     
     DOREPLIFETIME(UPloverAttachmentComponent, AttachTarget);
+    DOREPLIFETIME(UPloverAttachmentComponent, AttachInfo);
 }
 
 
+
+void UPloverAttachmentComponent::OnRep_AttachInfo() {
+}

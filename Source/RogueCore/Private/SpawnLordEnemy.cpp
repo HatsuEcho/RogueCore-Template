@@ -36,3 +36,7 @@ void ASpawnLordEnemy::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutL
 }
 
 
+
+bool ASpawnLordEnemy::IsHealing() const {
+    return false;
+}

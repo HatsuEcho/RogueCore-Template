@@ -33,3 +33,15 @@ void USpawnActorWithDebrisPosComponent::AddTerrainPlacement(AActor* Actor, AProc
 void USpawnActorWithDebrisPosComponent::BroadcastSpawnDuringGeneration() {
 }
 
+
+TArray<AActor*> USpawnActorWithDebrisPosComponent::SpawnReservedActors(const int32 Amount) {
+    return TArray<AActor*>();
+}
+
+bool USpawnActorWithDebrisPosComponent::ReservePlacements(const int32 Amount, const int32 AllowedChecks, const TSubclassOf<AActor> ActorClass, const AProceduralSetup* Setup, const float Radius, const UDebrisPositioning* Positioning, const TArray<FVector>& LocationsToAvoid, const UCurveFloat* AvoidCostCurve) {
+    return false;
+}
+
+int32 USpawnActorWithDebrisPosComponent::DrawGenerationRandomIndex(const int32 count) {
+    return 0;
+}

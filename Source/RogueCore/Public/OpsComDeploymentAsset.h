@@ -49,5 +49,9 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     UTexture2D* GetIcon() const;
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    UOpsComDeploymentAsset* CharacterNameSource;
 };
 

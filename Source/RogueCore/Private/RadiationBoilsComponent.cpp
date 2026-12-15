@@ -42,3 +42,7 @@ void URadiationBoilsComponent::GetLifetimeReplicatedProps(TArray<FLifetimeProper
 }
 
 
+
+int32 URadiationBoilsComponent::GetBoilCount() const {
+    return 0;
+}

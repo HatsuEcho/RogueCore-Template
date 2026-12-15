@@ -78,5 +78,7 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     UClassAnimationSet* GetClassAnimationSet() const;
     
+
+public:
 };
 

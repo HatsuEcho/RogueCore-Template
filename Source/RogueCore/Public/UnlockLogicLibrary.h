@@ -41,5 +41,9 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContext"))
     static TArray<APlayerCharacter*> FindAlivePlayersInRange(const UObject* WorldContext, const FVector Center, float Radius, const TArray<APlayerCharacter*>& PlayersToIgnore);
     
+
+public:
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContext"))
+    static TArray<AFSDPawn*> FindClosestDamageableEnemiesInRange(const UObject* WorldContext, const FVector Center, const float Radius, const int32 MaximumCount, const TArray<AActor*>& ActorsToIgnore);
 };
 

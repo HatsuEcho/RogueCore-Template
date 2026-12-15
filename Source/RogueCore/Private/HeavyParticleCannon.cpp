@@ -89,3 +89,6 @@ void AHeavyParticleCannon::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>&
 }
 
 
+
+void AHeavyParticleCannon::OnDamageTrigger(const FBXEDamageEvent& dEvent, const FDamageParams& Params) {
+}

@@ -966,7 +966,7 @@ public:
     EConsoleGraphicsMode GetConsoleGraphicsMode();
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
-    bool GetCheckForOutOfBounds();
+    bool GetCheckForOutOfBounds() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     int32 GetChatFontSize() const;
@@ -1053,5 +1053,15 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     UDLSSMode GetNvidiaDlssMode() const;
 
+
+public:
+    UFUNCTION(BlueprintCallable)
+    void SetMuteInBackgroundEnabled(const bool NewEnabled);
+
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsMuteInBackgroundEnabled() const;
+
+    UPROPERTY(BlueprintReadWrite, Config, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool MuteInBackground;
 };
 

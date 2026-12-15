@@ -62,7 +62,7 @@ public:
     virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 
     UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))
-    static AResourceChunk* SpawnChunk(UObject* WorldContextObject, UResourceData* Data, float Size, FVector position);
+    static AResourceChunk* SpawnChunk(UObject* WorldContextObject, UResourceData* Data, float Size, FVector position, EResourceSpawnSource SpawnSource);
     
 protected:
     UFUNCTION(BlueprintCallable)
@@ -236,5 +236,12 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     float GetFeedbackSizeFactor() const;
 
+
+public:
+    UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContext"))
+    static void SpawnResourceLaunched(UObject* WorldContext, UResourceData* Resource, const float ResourceSize, const FVector position, const FVector Launch, bool bVelocityChange, EResourceSpawnSource SpawnSource);
+
+    UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable, meta=(WorldContext="WorldContextObject"))
+    static void SpawnChunkLaunched(UObject* WorldContextObject, UResourceData* Data, float Size, const FVector position, const FVector Launch, bool bVelocityChange, EResourceSpawnSource SpawnSource);
 };
 

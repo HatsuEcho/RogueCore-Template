@@ -6,7 +6,11 @@
 //CROSS-MODULE INCLUDE V2: -ModuleName=Engine -ObjectName=Vector_NetQuantize -FallbackName=Vector_NetQuantize
 #include "AmmoDrivenWeapon.h"
 #include "DecalData.h"
+#include "BXEDamageEvent.h"
+#include "DamageParams.h"
 #include "CryosprayItem.generated.h"
+
+class UDamageAsset;
 
 class AProjectileBase;
 class UDamageComponent;
@@ -176,5 +180,15 @@ protected:
     UFUNCTION(BlueprintCallable, NetMulticast, Unreliable)
     void All_PreLaunchProjectile();
     
+
+public:
+    UFUNCTION(BlueprintCallable)
+    void OnDamageTrigger(const FBXEDamageEvent& dEvent, const FDamageParams& Params);
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    UDamageAsset* DamageAsset;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    UDamageAsset* AoEColdDamage;
 };
 

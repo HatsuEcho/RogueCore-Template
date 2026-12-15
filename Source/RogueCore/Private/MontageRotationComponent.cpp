@@ -48,3 +48,11 @@ void UMontageRotationComponent::GetLifetimeReplicatedProps(TArray<FLifetimePrope
 }
 
 
+
+bool UMontageRotationComponent::IsRotatingRight() const {
+    return false;
+}
+
+bool UMontageRotationComponent::IsRotatingLeft() const {
+    return false;
+}

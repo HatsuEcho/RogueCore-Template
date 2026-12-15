@@ -112,3 +112,6 @@ void ADoubleDrillItem::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Out
 }
 
 
+
+void ADoubleDrillItem::Server_DumpHeat_Implementation() {
+}

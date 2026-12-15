@@ -133,5 +133,15 @@ public:
     UFUNCTION(BlueprintCallable)
     void OnRep_ColorOverride();
 
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float MaximumBrightnessWhenOverridingGlow;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float GlowFadeDuration;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, ReplicatedUsing=OnRep_ColorOverride, meta=(AllowPrivateAccess=true))
+    float OverrideLightTint;
 };
 

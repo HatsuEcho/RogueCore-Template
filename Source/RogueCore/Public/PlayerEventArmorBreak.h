@@ -27,5 +27,9 @@ public:
     float Damage;
     
     ROGUECORE_API FPlayerEventArmorBreak();
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float ArmorHealth;
 };
 

@@ -93,5 +93,7 @@ public:
     UDialogDataAsset* Workout;
     
     ROGUECORE_API FCharacterShouts();
+
+public:
 };
 

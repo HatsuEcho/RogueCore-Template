@@ -96,3 +96,19 @@ bool UTrophySheet::CanClaimBiomeCompletionReward(const UObject* WorldContext, co
 }
 
 
+
+bool UTrophySheet::IsEliteKilled(const UObject* WorldContext, const UBiome* Biome, const UEnemyID* Boss) const {
+    return false;
+}
+
+ERunHazard UTrophySheet::GetHighestHazard(const UObject* WorldContext, const UBiome* Biome, const UEnemyID* Boss) const {
+    return ERunHazard::None;
+}
+
+ERunMode UTrophySheet::GetFastestRunMode(const UObject* WorldContext, const UBiome* Biome, const UEnemyID* Boss) const {
+    return ERunMode::None;
+}
+
+ERunBossType UTrophySheet::FindBossType(const UEnemyID* Boss) const {
+    return ERunBossType::None;
+}

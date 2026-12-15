@@ -7,6 +7,9 @@
 #include "TattooArmorItem.h"
 #include "CharacterVanityComponent.generated.h"
 
+class UFacePaintColorVanityItem;
+class UFacePaintVanityItem;
+
 class UArmorMaterialVanityItem;
 class UBeardColorVanityItem;
 class UCharacterVanityItems;
@@ -143,5 +146,12 @@ public:
     UFUNCTION(BlueprintCallable, Client, Reliable)
     void Client_EquipMedicalGown();
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    UFacePaintVanityItem* ShownFacePaint;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    UFacePaintColorVanityItem* ShownFacePaintColor;
 };
 

@@ -90,3 +90,15 @@ float UPerkLibrary::GetDamageTagModificationFromPerk(UDamageTag* InTag, UPerkAss
     return 0.0f;
 }
 
+
+TArray<UPawnStat*> UPerkLibrary::GetModifiedPawnStatsFromPerk(const UPerkAsset* Perk) {
+    return TArray<UPawnStat*>();
+}
+
+TArray<UPerkAsset*> UPerkLibrary::GetEquippedDeckPerks(const UObject* WorldContext, UPlayerCharacterID* CharacterID) {
+    return TArray<UPerkAsset*>();
+}
+
+TArray<UPerkAsset*> UPerkLibrary::GetActiveDeckPerks(const AActor* Character) {
+    return TArray<UPerkAsset*>();
+}

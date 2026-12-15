@@ -36,5 +36,9 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     float GetCoilAngle(int32 Index) const;
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    TArray<float> CoilAngles;
 };
 

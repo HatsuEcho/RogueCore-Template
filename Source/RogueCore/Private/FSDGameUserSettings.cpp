@@ -731,7 +731,7 @@ EConsoleGraphicsMode UFSDGameUserSettings::GetConsoleGraphicsMode() {
     return EConsoleGraphicsMode::Fidelity;
 }
 
-bool UFSDGameUserSettings::GetCheckForOutOfBounds() {
+bool UFSDGameUserSettings::GetCheckForOutOfBounds() const {
     return false;
 }
 
@@ -841,3 +841,10 @@ UDLSSMode UFSDGameUserSettings::GetNvidiaDlssMode() const {
     return UDLSSMode::Off;
 }
 
+
+void UFSDGameUserSettings::SetMuteInBackgroundEnabled(const bool NewEnabled) {
+}
+
+bool UFSDGameUserSettings::IsMuteInBackgroundEnabled() const {
+    return false;
+}

@@ -50,5 +50,12 @@ public:
     bool HasMedbaySuit;
     
     ROGUECORE_API FCharacterVanityLoadout();
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FGuid EquippedFacePaintItemID;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FGuid EquippedFacePaintColorItemID;
 };
 

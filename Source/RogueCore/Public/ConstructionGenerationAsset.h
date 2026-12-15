@@ -10,6 +10,8 @@
 #include "ConstructionItem.h"
 #include "ConstructionGenerationAsset.generated.h"
 
+class UConstructionSpawnerComponent;
+
 UCLASS(Blueprintable)
 class ROGUECORE_API UConstructionGenerationAsset : public UDataAsset {
     GENERATED_BODY()
@@ -20,7 +22,7 @@ public:
     UConstructionGenerationAsset();
 
     UFUNCTION(BlueprintCallable)
-    FConstructionGenerationGroup CreateConstructionGroup(int32 InBudget, const FGameplayTagQuery& InQuery, UPARAM(Ref) FRandomStream& InRandomStream);
+    FConstructionGenerationGroup CreateConstructionGroup(int32 InBudget, const FGameplayTagQuery& InQuery, UPARAM(Ref) FRandomStream& InRandomStream, const UConstructionSpawnerComponent* InSpawner);
     
 };
 

@@ -27,7 +27,11 @@
 #include "ReplicatedObjectives.h"
 #include "ScaledEffect.h"
 #include "AbortVoteState.h"
+#include "EscapeMenuPauseState.h"
+#include "TextForReplication.h"
 #include "FSDGameState.generated.h"
+
+class APawn;
 
 class AActor;
 class ADeepCSGWorld;
@@ -60,8 +64,8 @@ class USoundMixManagerComponent;
 class USpawnEffectsComponent;
 class UTeamResourcesComponent;
 
-UCLASS(Blueprintable)
-class ROGUECORE_API AFSDGameState : public AGameState {
+UCLASS(Blueprintable, MinimalAPI)
+class AFSDGameState : public AGameState {
     GENERATED_BODY()
 public:
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FTeamTransportDelegate, ATeamTransport*, Transport);
@@ -717,5 +721,21 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     float GetAbortVoteSecondsRemaining() const;
 
+
+public:
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    FEscapeMenuPauseState GetEscapeMenuPauseState() const;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, ReplicatedUsing=OnRep_CountdownText, meta=(AllowPrivateAccess=true))
+    FTextForReplication CountdownTextRep;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, Transient, meta=(AllowPrivateAccess=true))
+    FEscapeMenuPauseState EscapeMenuPauseState;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, Transient, meta=(AllowPrivateAccess=true))
+    TArray<TSoftClassPtr<APawn>> EnemyClassesToPreload;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    int32 NextEnemyClassPreloadIndex;
 };
 

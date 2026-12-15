@@ -449,5 +449,9 @@ public:
     UFUNCTION(BlueprintCallable)
     bool GetIsFirstPerson() const override PURE_VIRTUAL(GetIsFirstPerson, return false;);
     
+
+public:
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    FText GetStatsTextForUI() const;
 };
 

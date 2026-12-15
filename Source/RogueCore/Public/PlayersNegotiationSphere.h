@@ -50,5 +50,7 @@ public:
     UFUNCTION(BlueprintCallable)
     APlayerCharacter* GetLastPlayerInside_ServerOnly();
     
+
+public:
 };
 

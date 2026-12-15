@@ -12,6 +12,8 @@
 #include "ESnapToDirection.h"
 #include "GeneratorLine.generated.h"
 
+class UMaterialInstanceDynamic;
+
 class UMaterialInterface;
 class USplineComponent;
 class USplineDecoratorComponent;
@@ -92,5 +94,15 @@ protected:
     
 
     // Fix for true pure virtual functions not being implemented
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FName LightColorParameterName;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    UMaterialInterface* LightMaterialOverride;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    UMaterialInstanceDynamic* LightMaterialInstance;
 };
 

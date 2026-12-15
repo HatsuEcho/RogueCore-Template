@@ -42,5 +42,9 @@ public:
     UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
     static bool ApplyPlayerUnlock(AFSDPlayerState* Player, const FBXEUnlockInstance& NewUnlock);
     
+
+public:
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static int32 GetAffordableHealthBoostCount(const FUnlockRerollSettings& Settings, const AFSDPlayerState* Player);
 };
 

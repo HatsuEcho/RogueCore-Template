@@ -56,3 +56,12 @@ void AFSDPlayerControllerBase::Client_WasKicked_Implementation(EDisconnectReason
 }
 
 
+
+void AFSDPlayerControllerBase::Server_SetEscapeMenuOpen_Implementation(const bool IsOpen) {
+}
+
+void AFSDPlayerControllerBase::Server_CheatRestoreBuild_Implementation(UPlayerCharacterID* CharacterID, const TArray<FBuildRestoreUnlock>& Unlocks, const bool ClearFirst) {
+}
+
+void AFSDPlayerControllerBase::CheatRestoreBuild(UPlayerCharacterID* CharacterID, const TArray<FBuildRestoreUnlock>& Unlocks, const TArray<UPerkAsset*>& Enhancements, const bool ReplaceCooperUnlocks, const TArray<FBuildRestoreUnlock>& CooperUnlocks) {
+}

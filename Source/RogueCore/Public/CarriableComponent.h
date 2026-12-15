@@ -58,5 +58,9 @@ public:
     
 
     // Fix for true pure virtual functions not being implemented
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool DroneCarryFiresPickupEvents;
 };
 

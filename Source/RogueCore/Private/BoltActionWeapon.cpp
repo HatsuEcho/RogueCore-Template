@@ -73,3 +73,6 @@ void ABoltActionWeapon::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Ou
 }
 
 
+
+void ABoltActionWeapon::OnDamageTrigger(const FBXEDamageEvent& dEvent, const FDamageParams& Params) {
+}

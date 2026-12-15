@@ -7,6 +7,8 @@
 #include "IsAttackingDelegate.h"
 #include "FriendlyParasite.generated.h"
 
+class UDamageAsset;
+
 class AActor;
 class AFSDPawn;
 class UDamageComponent;
@@ -73,5 +75,9 @@ private:
     // Fix for true pure virtual functions not being implemented
         virtual void GetOwnedGameplayTags(FGameplayTagContainer& TagContainer) const override { TagContainer = GameplayTags; }
 
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    UDamageAsset* DamageAsset;
 };
 

@@ -115,5 +115,12 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     UBiome* GetBiome() const;
     
+
+public:
+    UFUNCTION(BlueprintCallable)
+    void HandleTrophyGoToRunRequested(UTrophyWallBossTrophyWidget* InTrophy);
+
+    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FTrophyWallBiomeCardTrophyDelegate OnTrophyGoToRunRequested;
 };
 

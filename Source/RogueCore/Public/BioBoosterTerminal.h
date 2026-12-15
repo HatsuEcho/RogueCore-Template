@@ -80,5 +80,19 @@ protected:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool GetIsInterfaceVisible() const;
     
+
+public:
+    UFUNCTION(BlueprintCallable)
+    void OnRep_ActiveVialCount();
+
+    UFUNCTION(BlueprintCallable)
+    void OnMatchEnded();
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TArray<FName> VialMeshBoneNames;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, ReplicatedUsing=OnRep_ActiveVialCount, meta=(AllowPrivateAccess=true))
+    int32 ActiveVialCount;
+    virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 };
 

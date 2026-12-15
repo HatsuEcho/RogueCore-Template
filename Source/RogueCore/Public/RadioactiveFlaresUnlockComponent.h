@@ -28,5 +28,9 @@ private:
     UFUNCTION(BlueprintCallable)
     void OnFlareThrown(AFlare* Flare);
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float LightTint;
 };
 

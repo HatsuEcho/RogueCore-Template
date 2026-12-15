@@ -68,5 +68,9 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContext"))
     static APlayerCharacter* FindActivePlayerCharacterWithCharacterId(const UObject* WorldContext, const UPlayerCharacterID* characterID);
     
+
+public:
+    UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable, meta=(WorldContext="WorldContext"))
+    static int32 LaunchPlayersFromPoint(const UObject* WorldContext, FVector Origin, float Radius, float Strength, float UpwardBias, bool OnlyAirborne, bool cancelDownwardVelocity);
 };
 

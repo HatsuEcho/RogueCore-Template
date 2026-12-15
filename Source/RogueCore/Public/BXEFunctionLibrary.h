@@ -30,8 +30,8 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static FText GetVoteOptionInstanceDescription(const FVoteOptionInstance& VoteOptionInstance, int32 Index);
     
-    UFUNCTION(BlueprintCallable, BlueprintPure)
-    static UTexture2D* GetVoteOptionHeaderImage(const FVoteOptionInstance& VoteOptionInstance);
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContext"))
+    static UTexture2D* GetVoteOptionHeaderImage(const UObject* WorldContext, const FVoteOptionInstance& VoteOptionInstance);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static TArray<UWeaponTagBase*> GetUnlockInstanceWeaponTags(const FBXEUnlockInstance& UnlockInstance);
@@ -77,7 +77,7 @@ public:
     static TArray<FBXEUnlockInstance> SortUnlockInstances(const TArray<FBXEUnlockInstance>& UnlocksToSort);
 
     UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
-    static AItem* EquipItemUnlockInFreeSlot(APlayerCharacter* Player, UBXEUnlockItem* Unlock);
+    static AItem* EquipItemUnlockInFreeSlot(APlayerCharacter* Player, UBXEUnlockItem* Unlock, const int32 RandomAttributeCount);
 
 };
 

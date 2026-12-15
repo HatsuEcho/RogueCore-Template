@@ -3,11 +3,14 @@
 //CROSS-MODULE INCLUDE V2: -ModuleName=CoreUObject -ObjectName=Timespan -FallbackName=Timespan
 #include "Misc/Timespan.h"
 //CROSS-MODULE INCLUDE V2: -ModuleName=Engine -ObjectName=GameInstanceSubsystem -FallbackName=GameInstanceSubsystem
+#include "CosmeticSheetChangedDelegateDelegate.h"
 #include "DelegateDelegate.h"
 #include "DeploymentEventDelegate.h"
 #include "DeploymentInfo.h"
 #include "OpsComTaskEventDelegate.h"
 #include "MasterySubsystem.generated.h"
+
+class URewardTree;
 
 class UCosmeticSheet;
 class UFSDSaveGame;
@@ -67,7 +70,7 @@ public:
     UResourceData* GetActiveCosmeticToken() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
-    UCosmeticSheet* GetActiveCosmeticSheet() const;
+    URewardTree* GetActiveCosmeticSheet() const;
     
     UFUNCTION(BlueprintCallable)
     void ClaimDeployment(const FDeploymentInfo& InDeploymentInfo);
@@ -81,5 +84,42 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool AllCosmeticTokensRewardedForSheet() const;
     
+
+public:
+    UFUNCTION(BlueprintCallable)
+    URewardTree* TakeCosmeticSheetToAnnounce();
+
+    UFUNCTION(BlueprintCallable)
+    bool SetActiveCosmeticSheet(const URewardTree* InCosmeticSheet);
+
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsCosmeticSheetUnlocked(const URewardTree* CosmeticSheet) const;
+
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool HasEarnedAllScripForSheet(const URewardTree* InCosmeticSheet) const;
+
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    void GetCosmeticTokenAward(int32 InAmount, UResourceData*& OutResource, int32& OutAmount) const;
+
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static int32 GetCosmeticSheetUnlockRank(const URewardTree* CosmeticSheet);
+
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    URewardTree* GetCosmeticSheetToReward() const;
+
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    int32 GetCosmeticSheetTokensSpent(const URewardTree* InCosmeticSheet) const;
+
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    int32 GetCosmeticSheetTokensEarned(const URewardTree* InCosmeticSheet) const;
+
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static TArray<URewardTree*> GetCosmeticSheets();
+
+    UFUNCTION(BlueprintCallable)
+    int32 AwardCosmeticTokens(int32 InAmount);
+
+    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    FCosmeticSheetChangedDelegate OnActiveCosmeticSheetChanged;
 };
 

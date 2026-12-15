@@ -71,5 +71,9 @@ public:
     UFUNCTION(BlueprintCallable)
     void CallOnShown();
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool UseFullUserInterfaceScaleWhenOpen;
 };
 

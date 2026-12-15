@@ -81,3 +81,6 @@ void ACryosprayItem::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLi
 }
 
 
+
+void ACryosprayItem::OnDamageTrigger(const FBXEDamageEvent& dEvent, const FDamageParams& Params) {
+}

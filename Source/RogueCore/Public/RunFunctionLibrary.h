@@ -51,7 +51,7 @@ public:
     static bool HavePlayerUnlockedRun(const UObject* WorldContext, const FGeneratedRunForBiome& GeneratedRun);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContext"))
-    static bool HavePlayerUnlockedMutatedRuns(const UObject* WorldContext);
+    static bool HavePlayerUnlockedMutatedRuns(const UObject* WorldContext, const ERunDepth Depth);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContext"))
     static bool HavePlayerUnlockedHazard(const UObject* WorldContext, const ERunHazard Hazard);

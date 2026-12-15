@@ -79,5 +79,9 @@ private:
     UFUNCTION(BlueprintCallable)
     void OnRep_SyncState();
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool UpdateOnlyWhenRendered;
 };
 

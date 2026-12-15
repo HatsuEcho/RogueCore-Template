@@ -32,5 +32,9 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
     void OnNewActiveTutorial(UTutorialContentWidget* Widget);
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, Transient, meta=(AllowPrivateAccess=true))
+    UTutorialContentWidget* ActiveTutorial;
 };
 

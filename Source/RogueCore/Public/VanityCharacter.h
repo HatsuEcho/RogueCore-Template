@@ -113,5 +113,7 @@ protected:
     UFUNCTION(BlueprintCallable)
     void Clean();
     
+
+public:
 };
 

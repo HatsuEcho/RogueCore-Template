@@ -46,3 +46,7 @@ void UBossFightStateComponent::GetLifetimeReplicatedProps(TArray<FLifetimeProper
 }
 
 
+
+bool UBossFightStateComponent::IsAwaitingObjective() const {
+    return false;
+}

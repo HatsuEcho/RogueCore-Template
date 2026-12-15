@@ -145,5 +145,21 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, meta=(AllowPrivateAccess=true))
     USplineLevelGenerationCarverComponent* CarverComponent;
 
+
+public:
+    UFUNCTION(BlueprintCallable)
+    bool HasEndSegmentMeshSet() const;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TSoftObjectPtr<UStaticMesh> EndSegmentMeshPtr;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float EndSegmentLength;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bTaperEndSegment;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    UStaticMesh* EndSegmentMesh;
 };
 

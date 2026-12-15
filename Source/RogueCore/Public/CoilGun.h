@@ -16,7 +16,11 @@
 #include "ShotMultiplier.h"
 #include "StackingDamageNumberSource.h"
 #include "Templates/SubclassOf.h"
+#include "BXEDamageEvent.h"
+#include "DamageParams.h"
 #include "CoilGun.generated.h"
+
+class UDamageAsset;
 
 class AActor;
 class ACoilgunWeaponTrail;
@@ -234,5 +238,24 @@ public:
     UFUNCTION(BlueprintCallable)
     EUpdateDamageNumberColor GetColorBehaviour() const override PURE_VIRTUAL(GetColorBehaviour, return EUpdateDamageNumberColor::ENormal;);
     
+
+public:
+    UFUNCTION(BlueprintCallable)
+    void OnDamageTrigger(const FBXEDamageEvent& dEvent, const FDamageParams& Params);
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    UDamageAsset* DamageAsset;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    UDamageAsset* BlastDamage;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    UDamageAsset* ShotwaveDamage;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float MoleDamageBonus;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float OverChargeBonus;
 };
 

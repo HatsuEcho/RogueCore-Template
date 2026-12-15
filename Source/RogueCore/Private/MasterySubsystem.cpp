@@ -38,7 +38,7 @@ UResourceData* UMasterySubsystem::GetActiveCosmeticToken() const {
     return NULL;
 }
 
-UCosmeticSheet* UMasterySubsystem::GetActiveCosmeticSheet() const {
+URewardTree* UMasterySubsystem::GetActiveCosmeticSheet() const {
     return NULL;
 }
 
@@ -57,3 +57,46 @@ bool UMasterySubsystem::AllCosmeticTokensRewardedForSheet() const {
 }
 
 
+
+URewardTree* UMasterySubsystem::TakeCosmeticSheetToAnnounce() {
+    return NULL;
+}
+
+bool UMasterySubsystem::SetActiveCosmeticSheet(const URewardTree* InCosmeticSheet) {
+    return false;
+}
+
+bool UMasterySubsystem::IsCosmeticSheetUnlocked(const URewardTree* CosmeticSheet) const {
+    return false;
+}
+
+bool UMasterySubsystem::HasEarnedAllScripForSheet(const URewardTree* InCosmeticSheet) const {
+    return false;
+}
+
+void UMasterySubsystem::GetCosmeticTokenAward(int32 InAmount, UResourceData*& OutResource, int32& OutAmount) const {
+}
+
+int32 UMasterySubsystem::GetCosmeticSheetUnlockRank(const URewardTree* CosmeticSheet) {
+    return 0;
+}
+
+URewardTree* UMasterySubsystem::GetCosmeticSheetToReward() const {
+    return NULL;
+}
+
+int32 UMasterySubsystem::GetCosmeticSheetTokensSpent(const URewardTree* InCosmeticSheet) const {
+    return 0;
+}
+
+int32 UMasterySubsystem::GetCosmeticSheetTokensEarned(const URewardTree* InCosmeticSheet) const {
+    return 0;
+}
+
+TArray<URewardTree*> UMasterySubsystem::GetCosmeticSheets() {
+    return TArray<URewardTree*>();
+}
+
+int32 UMasterySubsystem::AwardCosmeticTokens(int32 InAmount) {
+    return 0;
+}

@@ -18,5 +18,9 @@ public:
     
     UForceStationaryEncounterMutator();
 
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool IgnoreForbiddenPlacement;
 };
 

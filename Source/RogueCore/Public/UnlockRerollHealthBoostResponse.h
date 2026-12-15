@@ -20,5 +20,9 @@ public:
     int32 Cost;
     
     ROGUECORE_API FUnlockRerollHealthBoostResponse();
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    int32 count;
 };
 

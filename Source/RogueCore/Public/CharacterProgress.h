@@ -27,5 +27,7 @@ public:
     int32 TimesAscended;
     
     ROGUECORE_API FCharacterProgress();
+
+public:
 };
 

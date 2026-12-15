@@ -15,7 +15,7 @@ AEscortHammerObjectiveActor::AEscortHammerObjectiveActor(const FObjectInitialize
     this->HammerLocationEnd = CreateDefaultSubobject<USceneComponent>(TEXT("HammerLocationEnd"));
     this->HammerPathfinderCollisionRoot = CreateDefaultSubobject<USceneComponent>(TEXT("HammerPathfinderCollisionRoot"));
     this->HammerPathfinderCollision = CreateDefaultSubobject<UPathfinderCollisionComponent>(TEXT("HammerPathfinderCollision"));
-    this->State = EEscortHammeState::Intital;
+    this->State = EEscortHammerState::Initial;
     this->HammerLocationEnd->SetupAttachment(HammerRoot);
     this->HammerLocationStart->SetupAttachment(HammerRoot);
     this->HammerMovementRoot->SetupAttachment(HammerRoot);
@@ -35,7 +35,7 @@ void AEscortHammerObjectiveActor::SetHammerTargetVelocityMultiplier(float Target
 
 
 
-void AEscortHammerObjectiveActor::OnRep_State(EEscortHammeState prevState) {
+void AEscortHammerObjectiveActor::OnRep_State(EEscortHammerState prevState) {
 }
 
 void AEscortHammerObjectiveActor::OnRep_MovementState() {

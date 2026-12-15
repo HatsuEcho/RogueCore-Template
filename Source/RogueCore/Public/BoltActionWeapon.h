@@ -4,6 +4,8 @@
 #include "BoltActionWeaponFullyFocusedDelegateDelegate.h"
 #include "Templates/SubclassOf.h"
 #include "TracerData.h"
+#include "BXEDamageEvent.h"
+#include "DamageParams.h"
 #include "BoltActionWeapon.generated.h"
 
 class AActor;
@@ -162,5 +164,9 @@ protected:
     UFUNCTION(BlueprintCallable, Client, Reliable)
     void Client_OnTargetKilled(bool BoostReloadTime);
     
+
+public:
+    UFUNCTION(BlueprintCallable)
+    void OnDamageTrigger(const FBXEDamageEvent& dEvent, const FDamageParams& Params);
 };
 

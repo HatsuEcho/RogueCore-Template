@@ -337,5 +337,9 @@ public:
     UFUNCTION(BlueprintCallable)
     void FailMission();
 
+
+public:
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsGamePausedWithReason(const EPauseReason pauseReason) const;
 };
 

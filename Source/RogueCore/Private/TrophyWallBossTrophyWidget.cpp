@@ -109,3 +109,43 @@ UBiome* UTrophyWallBossTrophyWidget::GetBiome() const {
 }
 
 
+
+bool UTrophyWallBossTrophyWidget::IsMissionNotAvailable() const {
+    return false;
+}
+
+bool UTrophyWallBossTrophyWidget::IsLocked() const {
+    return false;
+}
+
+bool UTrophyWallBossTrophyWidget::IsEliteKilled() const {
+    return false;
+}
+
+bool UTrophyWallBossTrophyWidget::IsClearanceNeeded() const {
+    return false;
+}
+
+FGeneratedRunForBiome UTrophyWallBossTrophyWidget::GetTrophyRun() const {
+    return FGeneratedRunForBiome{};
+}
+
+ERunHazard UTrophyWallBossTrophyWidget::GetHighestHazard() const {
+    return ERunHazard::None;
+}
+
+ERunMode UTrophyWallBossTrophyWidget::GetFastestRunMode() const {
+    return ERunMode::None;
+}
+
+FText UTrophyWallBossTrophyWidget::GetClearanceLevelName() const {
+    return FText::GetEmpty();
+}
+
+ETrophyWallTrophyAvailability UTrophyWallBossTrophyWidget::GetAvailability() const {
+    return ETrophyWallTrophyAvailability::Available;
+}
+
+bool UTrophyWallBossTrophyWidget::CanGoToRun() const {
+    return false;
+}

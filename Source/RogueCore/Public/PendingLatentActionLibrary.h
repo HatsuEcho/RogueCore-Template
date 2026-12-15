@@ -16,5 +16,12 @@ public:
     UFUNCTION(BlueprintCallable, meta=(Latent, LatentInfo="LatentInfo", WorldContext="WorldContextObject"))
     static void WaitOneFrame(UObject* WorldContextObject, FLatentActionInfo LatentInfo);
     
+
+public:
+    UFUNCTION(BlueprintCallable, meta=(Latent, LatentInfo="LatentInfo", WorldContext="WorldContext"))
+    static void RetriggerableDelayWithLevelTimePause(const UObject* WorldContext, const float Duration, const FLatentActionInfo LatentInfo);
+
+    UFUNCTION(BlueprintCallable, meta=(Latent, LatentInfo="LatentInfo", WorldContext="WorldContext"))
+    static void DelayWithLevelTimePause(const UObject* WorldContext, const float Duration, const FLatentActionInfo LatentInfo);
 };
 

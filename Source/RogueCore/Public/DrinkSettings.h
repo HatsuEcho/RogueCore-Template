@@ -5,6 +5,10 @@
 #include "RandInterval.h"
 #include "DrinkSettings.generated.h"
 
+class UGymExerciseType;
+class USoundBase;
+class UTexture2D;
+
 class UBarQuestList;
 class UDrinkableDataAsset;
 class UObject;
@@ -43,5 +47,27 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContext"))
     static UDrinkableDataAsset* GetBarDailySpecial(UObject* WorldContext, UDrinkableDataAsset* currentDailySpecial);
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    USoundBase* FitnessProgramCompletedSound;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    int32 WorkoutOfTheDayMeritReward;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    UTexture2D* WorkoutOfTheDayCompletedIcon;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    int32 WorkoutOfTheDayExercises;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    int32 WorkoutOfTheDayMinReps;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    int32 WorkoutOfTheDayMaxReps;
+
+    UPROPERTY(EditAnywhere, meta=(AllowPrivateAccess=true))
+    TMap<UGymExerciseType*, FInt32Interval> WorkoutOfTheDayRepsPerExercise;
 };
 

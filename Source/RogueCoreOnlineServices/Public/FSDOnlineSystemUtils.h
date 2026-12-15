@@ -40,6 +40,9 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static FText OnlinePlayBlockReasonToString(EBlueprintablePrivilegeResults Reason);
     
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static bool IsCheatTerminalBranch();
+    
     UFUNCTION(BlueprintCallable)
     static FString GetPlatformBranchName();
     

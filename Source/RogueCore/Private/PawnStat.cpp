@@ -18,3 +18,11 @@ FText UPawnStat::GetDisplayText() const {
     return FText::GetEmpty();
 }
 
+
+EItemUpgradeNumberTransformType UPawnStat::GetDisplayTransform() const {
+    return EItemUpgradeNumberTransformType::None;
+}
+
+FText UPawnStat::FormatValue(const EItemUpgradeNumberTransformType Transform, const float Value) {
+    return FText::GetEmpty();
+}

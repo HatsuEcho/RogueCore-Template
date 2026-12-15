@@ -5,6 +5,8 @@
 #include "Grenade.h"
 #include "PlasmaBoomerang.generated.h"
 
+class UDamageAsset;
+
 class AActor;
 class UBoxComponent;
 class UCurveVector;
@@ -56,5 +58,9 @@ private:
     UFUNCTION(BlueprintCallable)
     void BeginOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult);
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    UDamageAsset* DamageAsset;
 };
 

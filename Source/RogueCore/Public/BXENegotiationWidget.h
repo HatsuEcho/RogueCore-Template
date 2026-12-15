@@ -92,5 +92,7 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool CanRequestUnlock(int32 InUnlockIndex) const;
 
+
+public:
 };
 

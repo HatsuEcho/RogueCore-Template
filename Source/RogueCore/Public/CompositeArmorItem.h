@@ -21,5 +21,9 @@ public:
     bool MyAffectedByAmorBreak;
     
     ROGUECORE_API FCompositeArmorItem();
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    float MaxHealth;
 };
 

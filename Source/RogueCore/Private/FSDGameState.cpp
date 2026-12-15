@@ -421,6 +421,9 @@ void AFSDGameState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLif
     DOREPLIFETIME(AFSDGameState, LateJoinState);
     DOREPLIFETIME(AFSDGameState, HostSuccessionOrder);
     DOREPLIFETIME(AFSDGameState, AbortVoteState);
+    DOREPLIFETIME(AFSDGameState, CountdownTextRep);
+    DOREPLIFETIME(AFSDGameState, EscapeMenuPauseState);
+    DOREPLIFETIME(AFSDGameState, EnemyClassesToPreload);
 }
 
 
@@ -435,3 +438,7 @@ float AFSDGameState::GetAbortVoteSecondsRemaining() const {
     return 0.0f;
 }
 
+
+FEscapeMenuPauseState AFSDGameState::GetEscapeMenuPauseState() const {
+    return FEscapeMenuPauseState{};
+}

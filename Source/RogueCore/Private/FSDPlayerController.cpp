@@ -210,3 +210,6 @@ void AFSDPlayerController::Server_TakeDamageFromAsset_Implementation(UDamageAsse
 void AFSDPlayerController::Server_CastAbortVote_Implementation(const bool bRestartStage) {
 }
 
+
+void AFSDPlayerController::Server_OrderBarRound_Implementation(AOmegaBartender* Bartender, UDrinkableDataAsset* Drink, const bool Unlocked) {
+}

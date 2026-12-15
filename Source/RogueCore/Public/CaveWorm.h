@@ -5,6 +5,7 @@
 #include "Math/Transform.h"
 //CROSS-MODULE INCLUDE V2: -ModuleName=CoreUObject -ObjectName=Vector -FallbackName=Vector
 #include "DeepPathfinderCharacter.h"
+#include "EResourceSpawnSource.h"
 #include "CaveWorm.generated.h"
 
 class AResourceChunk;
@@ -29,7 +30,7 @@ public:
     ACaveWorm(const FObjectInitializer& ObjectInitializer);
 
     UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContext"))
-    static AResourceChunk* SpawnResource(UObject* WorldContext, UResourceData* Data, float Size, FTransform Transform, FVector Impulse, FVector DropOffset);
+    static AResourceChunk* SpawnResource(UObject* WorldContext, UResourceData* Data, float Size, FTransform Transform, FVector Impulse, FVector DropOffset, EResourceSpawnSource SpawnSource);
     
 protected:
     UFUNCTION(BlueprintCallable)

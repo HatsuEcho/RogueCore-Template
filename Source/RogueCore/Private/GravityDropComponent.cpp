@@ -14,6 +14,7 @@ void UGravityDropComponent::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>
     
     DOREPLIFETIME(UGravityDropComponent, IsDropping);
     DOREPLIFETIME(UGravityDropComponent, InitialDropSpeed);
+    DOREPLIFETIME(UGravityDropComponent, HorizontalVelocity);
 }
 
 

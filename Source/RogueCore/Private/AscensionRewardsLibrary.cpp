@@ -3,7 +3,7 @@
 UAscensionRewardsLibrary::UAscensionRewardsLibrary() {
 }
 
-bool UAscensionRewardsLibrary::HasPendingAscensionRewards(UObject* WorldContext) {
+bool UAscensionRewardsLibrary::HasPendingAscensionRewards(UObject* WorldContext, UPlayerCharacterID* OptionalID) {
     return false;
 }
 

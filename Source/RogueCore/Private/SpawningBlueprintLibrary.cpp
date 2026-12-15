@@ -3,7 +3,7 @@
 USpawningBlueprintLibrary::USpawningBlueprintLibrary() {
 }
 
-void USpawningBlueprintLibrary::WaitForSpawnGroupKilled(const FLatentActionInfo LatentInfo, const UObject* WorldContext, const FEnemySpawnResult Spawn, const float MinimumWaitTimeSeconds, const float MaximumWaitTimeSeconds) {
+void USpawningBlueprintLibrary::WaitForSpawnGroupKilled(const FLatentActionInfo LatentInfo, const UObject* WorldContext, const FEnemySpawnResult Spawn, const float MinimumWaitTimeSeconds, const float MaximumWaitTimeSeconds, const int32 RequiredEnemiesLeft) {
 }
 
 void USpawningBlueprintLibrary::SpawnEnemyGroupDescriptorWithCallbackSpreadOut(UObject* WorldContextObject, UEnemyGroupDescriptor* descriptor, float Difficulty, TArray<FVector> Locations, bool Alert, DeepPathFinderSize pfSize, const FEnemySpawnedDelegate& Callback) {
@@ -18,7 +18,7 @@ void USpawningBlueprintLibrary::SpawnEnemyGroupDescriptor(UObject* WorldContextO
 void USpawningBlueprintLibrary::SpawnEnemyAtTransform(UObject* WorldContextObject, UEnemyDescriptor* EnemyDescriptor, FTransform Transform, const FEnemySpawnedDelegate& Callback, bool Alert, bool scaleToDifficulty, bool spawnFX, DeepPathFinderSize pfSize) {
 }
 
-FEnemySpawnResult USpawningBlueprintLibrary::SpawnEnemiesFromRCPool(UObject* WorldContextObject, float Difficulty, const TArray<FVector>& Locations, bool Alert, bool isConstantPreassure, bool backFillWithConstantPressure) {
+FEnemySpawnResult USpawningBlueprintLibrary::SpawnEnemiesFromRCPool(UObject* WorldContextObject, float Difficulty, const TArray<FVector>& Locations, bool Alert, bool isConstantPreassure, bool backFillWithConstantPressure, bool topUpRiftsNearPlayers) {
     return FEnemySpawnResult{};
 }
 
@@ -34,7 +34,7 @@ void USpawningBlueprintLibrary::SpawnEnemiesAtLocationsWithCallback(UObject* Wor
 void USpawningBlueprintLibrary::SpawnEnemiesAtLocations(UObject* WorldContextObject, UEnemyDescriptor* EnemyDescriptor, int32 count, const TArray<FVector>& Locations, bool Alert, bool scaleToDifficulty, bool ignoreMinMaxSpawnCount, DeepPathFinderSize pfSize) {
 }
 
-void USpawningBlueprintLibrary::SpawnEnemiesAtLocation(UObject* WorldContextObject, UEnemyDescriptor* EnemyDescriptor, int32 count, FVector Location, const FEnemySpawnedDelegate& Callback, bool Alert, bool scaleToDifficulty, bool ignoreMinMaxSpawnCount, DeepPathFinderSize pfSize) {
+void USpawningBlueprintLibrary::SpawnEnemiesAtLocation(UObject* WorldContextObject, UEnemyDescriptor* EnemyDescriptor, int32 count, FVector Location, bool Alert, bool scaleToDifficulty, bool ignoreMinMaxSpawnCount, DeepPathFinderSize pfSize) {
 }
 
 FTransform USpawningBlueprintLibrary::SnapToTerrain_AlignXWithNormal(UObject* WorldContextObject, const FVector& InLocation) {
@@ -74,3 +74,9 @@ int32 USpawningBlueprintLibrary::CountRemainingEnemiesInSpawns(const UObject* Wo
 void USpawningBlueprintLibrary::WaitForSpawnGroupsKilled(const FLatentActionInfo LatentInfo, const UObject* WorldContext, const TArray<FEnemySpawnResult>& Spawns, const float MinimumWaitTimeSeconds, const float MaximumWaitTimeSeconds, const int32 RequiredEnemiesLeft) {
 }
 
+
+void USpawningBlueprintLibrary::SpawnEnemiesWorthDifficultyAtLocation(UObject* WorldContextObject, UEnemyDescriptor* EnemyDescriptor, const float Difficulty, const FVector Location, const FEnemySpawnedDelegate& spawned, const bool Alert, const bool scaleToDifficulty) {
+}
+
+void USpawningBlueprintLibrary::PreloadEnemy(UObject* WorldContextObject, UEnemyDescriptor* EnemyDescriptor) {
+}

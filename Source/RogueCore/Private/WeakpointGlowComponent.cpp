@@ -33,7 +33,7 @@ void UWeakpointGlowComponent::SetChannelEnabled(bool Enabled, int32 Channel) {
 void UWeakpointGlowComponent::EnableWeakpointRegistration(bool Enabled) {
 }
 
-void UWeakpointGlowComponent::All_ShowWeakPointHit_Implementation(uint8 Channel) {
+void UWeakpointGlowComponent::All_ShowWeakPointHit_Implementation(uint8 InChannel, int32 InBoneIndex) {
 }
 
 void UWeakpointGlowComponent::AddWeakpointGlow(bool loopIndefinitely, float LoopTime, UCurveFloat* GrowCurve, UCurveFloat* FadeCurve, int32 UniqueID, int32 Channel) {

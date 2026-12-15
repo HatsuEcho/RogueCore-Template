@@ -11,7 +11,10 @@
 #include "EMinersManualSinglePage.h"
 #include "LocalVoiceStatusDelegate.h"
 #include "PlatformComponent.h"
+#include "BuildRestoreUnlock.h"
 #include "FSDPlayerControllerBase.generated.h"
+
+class UPerkAsset;
 
 class UMaterialParameterCollection;
 class UPlayerCharacterID;
@@ -111,5 +114,15 @@ public:
     UFUNCTION(BlueprintCallable, Client, Reliable)
     void Client_WasKicked(EDisconnectReason Reason);
     
+
+public:
+    UFUNCTION(BlueprintCallable, Reliable, Server)
+    void Server_SetEscapeMenuOpen(const bool IsOpen);
+
+    UFUNCTION(BlueprintCallable, Reliable, Server)
+    void Server_CheatRestoreBuild(UPlayerCharacterID* CharacterID, const TArray<FBuildRestoreUnlock>& Unlocks, const bool ClearFirst);
+
+    UFUNCTION(BlueprintCallable)
+    void CheatRestoreBuild(UPlayerCharacterID* CharacterID, const TArray<FBuildRestoreUnlock>& Unlocks, const TArray<UPerkAsset*>& Enhancements, const bool ReplaceCooperUnlocks, const TArray<FBuildRestoreUnlock>& CooperUnlocks);
 };
 

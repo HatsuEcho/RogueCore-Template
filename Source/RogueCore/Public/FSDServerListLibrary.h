@@ -11,6 +11,8 @@
 #include "ServerListLobbyStatus.h"
 #include "ERunDifficulty.h"
 #include "EServerListFilterRunDifficulty.h"
+#include "FSDServerListFilter.h"
+#include "FSDServerListFilterPreferences.h"
 #include "FSDServerListLibrary.generated.h"
 
 class UObject;
@@ -49,5 +51,18 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static ERunDifficulty ConvertServerFilterRunDifficultyToRunDifficulty(const EServerListFilterRunDifficulty Filter);
 
+
+public:
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static FFSDServerListFilter RemoveFilterExceptPreferences(const FFSDServerListFilter& Filter);
+
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static bool HasFiltersExceptPreferences(const FFSDServerListFilter& Filter);
+
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static FFSDServerListFilterPreferences GetFilterPreferences(const FFSDServerListFilter& Filter);
+
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static FFSDServerListFilter ApplyFilterPreferences(const FFSDServerListFilter& Filter, const FFSDServerListFilterPreferences& Preferences);
 };
 

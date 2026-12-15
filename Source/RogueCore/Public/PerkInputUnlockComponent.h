@@ -53,5 +53,9 @@ protected:
     UFUNCTION(BlueprintCallable)
     void BindPerkInputActions();
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool MovesCharacter;
 };
 

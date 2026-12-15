@@ -257,3 +257,14 @@ UWidget* UFSDWidgetBlueprintLibrary::AddChildToCanvasEx(UCanvasPanel* CanvasPane
 void UFSDWidgetBlueprintLibrary::CopyImageTint(UImage* Target, const UImage* Source) {
 }
 
+
+void UFSDWidgetBlueprintLibrary::RemoveChildrenFrom(UPanelWidget* Panel, const int32 StartIndex) {
+}
+
+UUserWidget* UFSDWidgetBlueprintLibrary::GetOrCreateChildAt(UPanelWidget* Panel, const int32 Index, TSubclassOf<UUserWidget> WidgetClass) {
+    return NULL;
+}
+
+UCanvasPanelSlot* UFSDWidgetBlueprintLibrary::AddOrGetCanvasSlot(UCanvasPanel* Canvas, UWidget* Widget) {
+    return NULL;
+}

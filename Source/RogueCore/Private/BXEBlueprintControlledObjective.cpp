@@ -40,3 +40,15 @@ void UBXEBlueprintControlledObjective::GetLifetimeReplicatedProps(TArray<FLifeti
 }
 
 
+
+void UBXEBlueprintControlledObjective::SetExpeniteObjectiveAllowedSpawnRooms(const UObject* WorldContextObject, const TArray<int32>& RoomIDs) {
+}
+
+void UBXEBlueprintControlledObjective::SetElevatorCableLightMaterial(const UMaterialInterface* Material) {
+}
+
+void UBXEBlueprintControlledObjective::SetElevatorCableLightColor(const FLinearColor& Color) {
+}
+
+void UBXEBlueprintControlledObjective::SetAllowedSpawnRooms(const TArray<int32>& RoomIDs) {
+}

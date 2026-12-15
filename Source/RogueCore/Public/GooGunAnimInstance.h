@@ -27,5 +27,15 @@ public:
     UFUNCTION(BlueprintCallable)
     void SetTargetBarrelRotationRate(float RotationRate);
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    bool AreFlapsOpen;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    float FullChargeAlpha;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    float OverChargePlayRate;
 };
 

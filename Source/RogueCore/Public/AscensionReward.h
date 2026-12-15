@@ -14,5 +14,7 @@ public:
 
     UAscensionReward();
 
+
+public:
 };
 

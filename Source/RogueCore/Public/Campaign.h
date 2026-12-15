@@ -117,7 +117,7 @@ public:
     bool IsComplete() const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContext"))
-    static bool IsCampaignComplete(UObject* WorldContext, TSubclassOf<UCampaign> Campaign);
+    static bool IsCampaignComplete(const UObject* WorldContext, const TSubclassOf<UCampaign> Campaign);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static UCampaign* GetReference(TSubclassOf<UCampaign> Campaign);
@@ -162,5 +162,7 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsEndless() const;
 
+
+public:
 };
 

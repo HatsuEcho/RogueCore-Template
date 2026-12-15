@@ -7,6 +7,7 @@
 //CROSS-MODULE INCLUDE V2: -ModuleName=Engine -ObjectName=BlueprintFunctionLibrary -FallbackName=BlueprintFunctionLibrary
 #include "RoomNode.h"
 #include "Templates/SubclassOf.h"
+#include "NiagaraCommon.h"
 #include "ProceduralFunctionLibrary.generated.h"
 
 class AProceduralSetup;
@@ -23,7 +24,7 @@ public:
     UProceduralFunctionLibrary();
 
     UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))
-    static void SpawnTerrainImpact(UObject* WorldContextObject, UFXSystemAsset* particle, const FVector& Location, FRotator Rotation);
+    static void SpawnTerrainImpact(UObject* WorldContextObject, UFXSystemAsset* particle, const FVector& Location, const FRotator Rotation, const ENCPoolMethod PoolMethod);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static FString GetProceduralSetupAssetName(const TSoftClassPtr<AProceduralSetup>& ProceduralSetup);

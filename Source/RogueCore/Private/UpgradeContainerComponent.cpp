@@ -62,3 +62,6 @@ void UUpgradeContainerComponent::GetLifetimeReplicatedProps(TArray<FLifetimeProp
 }
 
 
+
+void UUpgradeContainerComponent::OnRep_NumericalUpgrades() {
+}

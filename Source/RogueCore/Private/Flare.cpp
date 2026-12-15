@@ -62,6 +62,7 @@ void AFlare::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimePr
     DOREPLIFETIME(AFlare, IsInfiniteLight);
     DOREPLIFETIME(AFlare, ColorOverride);
     DOREPLIFETIME(AFlare, IsColorOverridden);
+    DOREPLIFETIME(AFlare, OverrideLightTint);
 }
 
 

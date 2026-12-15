@@ -77,5 +77,9 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     int32 GetPhaseIndex() const;
     
+
+public:
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsAwaitingObjective() const;
 };
 

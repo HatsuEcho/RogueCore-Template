@@ -233,5 +233,15 @@ public:
     
 
     // Fix for true pure virtual functions not being implemented
+
+public:
+    UFUNCTION(BlueprintCallable, Reliable, Server)
+    void Server_DumpHeat();
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    bool ManualHeatDumpEnabled;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    float ManualHeatDumpCoolingScale;
 };
 

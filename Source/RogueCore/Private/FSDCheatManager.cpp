@@ -225,7 +225,7 @@ void UFSDCheatManager::Cheat_Schematic_ForgeAll(UObject* WorldContextObject) {
 void UFSDCheatManager::Cheat_Resources(UObject* WorldContextObject, float Amount) {
 }
 
-void UFSDCheatManager::Cheat_ResetIntelCampaign(UObject* WorldContextObject) {
+void UFSDCheatManager::Cheat_ResetIntelCampaign(const UObject* WorldContext) {
 }
 
 void UFSDCheatManager::Cheat_ResetEquippedUpgrades(UObject* WorldContextObject) {
@@ -246,7 +246,7 @@ void UFSDCheatManager::Cheat_MinersManual_ShowAll(UObject* WorldContextObject) {
 void UFSDCheatManager::Cheat_GenerateNewMissionSeed(UObject* WorldContextObject, bool Enabled) {
 }
 
-void UFSDCheatManager::Cheat_CompleteIntelCampaign(UObject* WorldContextObject) {
+void UFSDCheatManager::Cheat_CompleteIntelCampaign(const UObject* WorldContext) {
 }
 
 void UFSDCheatManager::Cheat_Campaign_Complete(UObject* WorldContextObject) {
@@ -946,3 +946,18 @@ void UFSDCheatManager::C_Campaign_CompletePriorityTarget() const {
 void UFSDCheatManager::C_BuddhaMode(int32 ForceEnable) {
 }
 
+
+void UFSDCheatManager::GetListOfTunnelConstructionNames(TArray<FString>& TunnelConstructionNames) const {
+}
+
+void UFSDCheatManager::C_UnlockAll_Vanity() {
+}
+
+void UFSDCheatManager::C_ResetWorkoutOfTheDay() {
+}
+
+void UFSDCheatManager::C_Mastery_ResetCosmeticSheetTokens() {
+}
+
+void UFSDCheatManager::C_Mastery_AddCosmeticSheetTokens(int32 InAmount) {
+}

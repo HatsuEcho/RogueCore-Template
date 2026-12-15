@@ -2,6 +2,7 @@
 #include "CoreMinimal.h"
 #include "BXEUnlockAction.h"
 #include "EDamageUpgrade.h"
+#include "EItemUpgradeNumberTransformType.h"
 #include "NumericalDamageBonusAction.generated.h"
 
 UCLASS(Blueprintable, EditInlineNew)
@@ -19,5 +20,9 @@ public:
 
     UNumericalDamageBonusAction();
 
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    EItemUpgradeNumberTransformType DisplayTransform;
 };
 

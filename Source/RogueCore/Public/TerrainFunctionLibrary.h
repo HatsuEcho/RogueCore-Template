@@ -13,6 +13,9 @@
 #include "ESpecialDebrisType.h"
 #include "TerrainFunctionLibrary.generated.h"
 
+class AActor;
+class APawn;
+
 class UObject;
 class UTerrainMaterial;
 
@@ -52,5 +55,15 @@ public:
     UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable, meta=(WorldContext="WorldContextObject"))
     static int32 CountDebrisInSphere(UObject* WorldContextObject, FVector Location, float Radius, ESpecialDebrisType debrisType);
     
+
+public:
+    UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable, meta=(WorldContext="WorldContextObject"))
+    static TArray<AActor*> SpawnActorsOnSurfaceAroundLocation(UObject* WorldContextObject, TSubclassOf<AActor> ActorClass, FVector Location, FVector NormalHint, float Radius, int32 count, float SurfaceOffset, AActor* Owner, APawn* Instigator);
+
+    UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))
+    static bool PredictLandingPoint(UObject* WorldContextObject, FVector Start, FVector LaunchVelocity, FVector& OutLocation, FVector& OutNormal, float MaxSimTime, float GravityZ);
+
+    UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))
+    static TArray<FTransform> GetSurfaceTransformsAroundLocation(UObject* WorldContextObject, FVector Location, FVector NormalHint, float Radius, int32 count, float SurfaceOffset);
 };
 

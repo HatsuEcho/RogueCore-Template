@@ -37,6 +37,7 @@ public:
 
     UEnemyHealthComponent(const FObjectInitializer& ObjectInitializer);
 
+    UFUNCTION(BlueprintCallable, BlueprintPure)
     virtual float GetMaxHealth() const override;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)

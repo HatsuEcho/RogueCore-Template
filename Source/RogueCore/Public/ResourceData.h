@@ -15,6 +15,8 @@
 #include "EResourceSpawnSource.h"
 #include "ResourceData.generated.h"
 
+class UResourceChunkData;
+
 class AFSDPhysicsActor;
 class UCappedResource;
 class UMissionStat;
@@ -121,5 +123,12 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TMap<EResourceSpawnSource, TSoftClassPtr<AFSDPhysicsActor>> SpawnableOverrides;
 
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TSoftObjectPtr<UResourceChunkData> ChunkData;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TMap<EResourceSpawnSource, TSoftObjectPtr<UResourceChunkData>> ChunkDataOverrides;
 };
 

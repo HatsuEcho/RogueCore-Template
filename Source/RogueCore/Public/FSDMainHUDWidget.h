@@ -3,6 +3,8 @@
 #include "BaseHUDWidget.h"
 #include "FSDMainHUDWidget.generated.h"
 
+class UBuildOverviewWidget;
+
 class AActor;
 class AItem;
 class UInventoryComponent;
@@ -56,5 +58,9 @@ public:
     UFUNCTION(BlueprintCallable)
     void OnGadgetItemAdded(AItem* InItem);
 
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, Transient, meta=(AllowPrivateAccess=true))
+    UBuildOverviewWidget* BuildOverview;
 };
 

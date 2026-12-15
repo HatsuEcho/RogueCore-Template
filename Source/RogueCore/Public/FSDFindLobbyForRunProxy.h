@@ -38,5 +38,9 @@ public:
     UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContext"))
     static UFSDFindLobbyForRunProxy* FindLobbyForRun(const UObject* WorldContext, const FGuid NewRunId);
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    bool bWasServerListUnreachable;
 };
 

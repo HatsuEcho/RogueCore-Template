@@ -14,6 +14,9 @@
 #include "TradeMenuSettings.h"
 #include "BXESettings.generated.h"
 
+class UBXEUnlockCategory;
+class UBuildOverviewWidget;
+
 class UVoteOptionPool;
 
 
@@ -182,5 +185,18 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     float PriorityTargetReclaimerPointsBonus;
 
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    UBXEUnlockCategory* GrenadeCategory;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TSoftClassPtr<UBuildOverviewWidget> BuildOverviewWidget;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    int32 BuildOverviewZOrder;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float ScripToMeritConversion;
 };
 

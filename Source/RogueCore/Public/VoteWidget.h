@@ -46,5 +46,7 @@ protected:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     void GetVotedBy(int32 OptionIndex, TArray<FString>& OutVotedByNames, int32& OutMaxVotes);
     
+
+public:
 };
 

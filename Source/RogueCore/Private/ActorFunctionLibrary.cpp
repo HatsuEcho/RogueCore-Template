@@ -61,7 +61,7 @@ UClass* UActorFunctionLibrary::LoadClass(TSoftClassPtr<UObject> SoftReference) {
     return NULL;
 }
 
-void UActorFunctionLibrary::KillActorWithEffects(AActor* Actor, USceneComponent* visualsToHide, USoundCue* deathSound, UFXSystemAsset* deathParticles, float particleScale, UPathfinderCollisionComponent* pathColliderToDisable) {
+void UActorFunctionLibrary::KillActorWithEffects(AActor* Actor, USceneComponent* visualsToHide, USoundBase* deathSound, UFXSystemAsset* deathParticles, float particleScale, UPathfinderCollisionComponent* pathColliderToDisable) {
 }
 
 bool UActorFunctionLibrary::IsWeakPoint(UFSDPhysicalMaterial* Material) {

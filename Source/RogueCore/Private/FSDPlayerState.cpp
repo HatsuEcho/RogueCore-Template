@@ -63,7 +63,7 @@ void AFSDPlayerState::SetCanOnlySpectate(bool canOnlySpectate) {
 void AFSDPlayerState::ServerSetSelectedCharacter_Implementation(TSubclassOf<APlayerCharacter> newCharacter) {
 }
 
-void AFSDPlayerState::ServerInitializePerks_Implementation(const TArray<UPerkAsset*>& ClassPerks, const TArray<UPerkAsset*>& Enhancements) {
+void AFSDPlayerState::ServerInitializePerks_Implementation(const TArray<UPerkAsset*>& ClassPerks, const TArray<UPerkAsset*>& Enhancements, const TArray<UPerkAsset*>& PassivePerks, const TArray<UPerkAsset*>& DeckPerks) {
 }
 
 void AFSDPlayerState::Server_SetSupplyStatus_Implementation(uint8 StatusHealth, uint8 StatusAmmo) {

@@ -1,7 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
-#include "EEscortHammeState.h"
 #include "EscortHammerMovementSetup.h"
 #include "EscortHammerMovementState.h"
 #include "DelegateDelegate.h"
@@ -39,10 +38,10 @@ public:
     UPathfinderCollisionComponent* HammerPathfinderCollision;
 
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
-    TMap<EEscortHammeState, FEscortHammerMovementSetup> MovementSetups;
+    TMap<EEscortHammerState, FEscortHammerMovementSetup> MovementSetups;
 
     UPROPERTY(BlueprintReadWrite, EditAnywhere, ReplicatedUsing=OnRep_State, meta=(AllowPrivateAccess=true))
-    EEscortHammeState State;
+    EEscortHammerState State;
 
     UPROPERTY(BlueprintReadWrite, EditAnywhere, ReplicatedUsing=OnRep_MovementState, meta=(AllowPrivateAccess=true))
     FEscortHammerMovementState MovementState;
@@ -62,10 +61,10 @@ protected:
     void OnVelocityChanged(float NewVelocity);
     
     UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
-    void OnStateChanged(EEscortHammeState NewState, EEscortHammeState oldState);
+    void OnStateChanged(EEscortHammerState NewState, EEscortHammerState oldState);
     
     UFUNCTION(BlueprintCallable)
-    void OnRep_State(EEscortHammeState prevState);
+    void OnRep_State(EEscortHammerState prevState);
     
     UFUNCTION(BlueprintCallable)
     void OnRep_MovementState();

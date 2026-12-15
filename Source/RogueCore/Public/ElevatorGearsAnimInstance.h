@@ -24,5 +24,9 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool GetIsMoving() const;
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    float GearPlayRate;
 };
 

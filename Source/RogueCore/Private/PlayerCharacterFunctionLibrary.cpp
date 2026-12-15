@@ -71,3 +71,7 @@ APlayerCharacter* UPlayerCharacterFunctionLibrary::FindActivePlayerCharacterWith
 }
 
 
+
+int32 UPlayerCharacterFunctionLibrary::LaunchPlayersFromPoint(const UObject* WorldContext, FVector Origin, float Radius, float Strength, float UpwardBias, bool OnlyAirborne, bool cancelDownwardVelocity) {
+    return 0;
+}

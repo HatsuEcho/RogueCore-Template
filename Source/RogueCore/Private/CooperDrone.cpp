@@ -204,3 +204,7 @@ void ACooperDrone::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLife
 }
 
 
+
+FText ACooperDrone::GetStatsTextForUI() const {
+    return FText::GetEmpty();
+}

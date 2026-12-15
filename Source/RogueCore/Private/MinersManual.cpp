@@ -114,3 +114,22 @@ FText UMinersManual::FindDescriptionFromDamageType(const FDamageTypeDescription&
 }
 
 
+
+void UMinersManual::MarkEntryRead(const UObject* WorldContext, const UObject* Entry) {
+}
+
+bool UMinersManual::IsUnlockDiscovered(const UObject* WorldContext, const FBXEUnlockInstance& Unlock) {
+    return false;
+}
+
+bool UMinersManual::IsEntryUnread(const UObject* WorldContext, const UObject* Entry) {
+    return false;
+}
+
+bool UMinersManual::HasUnreadEntries(const UObject* WorldContext, const EMinersManualSection Section) const {
+    return false;
+}
+
+TArray<FUnlockWithRarityIdentifier> UMinersManual::GetUpgradePageUnlocks() const {
+    return TArray<FUnlockWithRarityIdentifier>();
+}

@@ -283,5 +283,15 @@ public:
     UFUNCTION(BlueprintCallable)
     static void CopyImageTint(UImage* Target, const UImage* Source);
 
+
+public:
+    UFUNCTION(BlueprintCallable)
+    static void RemoveChildrenFrom(UPanelWidget* Panel, const int32 StartIndex);
+
+    UFUNCTION(BlueprintCallable)
+    static UUserWidget* GetOrCreateChildAt(UPanelWidget* Panel, const int32 Index, TSubclassOf<UUserWidget> WidgetClass);
+
+    UFUNCTION(BlueprintCallable)
+    static UCanvasPanelSlot* AddOrGetCanvasSlot(UCanvasPanel* Canvas, UWidget* Widget);
 };
 

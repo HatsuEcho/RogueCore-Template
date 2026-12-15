@@ -40,3 +40,7 @@ UPlayerCharacterData* UBioBoosterDeck::GetBelongsToCharacterData() const {
     return NULL;
 }
 
+
+TArray<UPerkAsset*> UBioBoosterDeck::GetPassivePerks() const {
+    return TArray<UPerkAsset*>();
+}

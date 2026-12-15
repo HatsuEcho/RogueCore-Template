@@ -64,5 +64,7 @@ public:
 
     UDoubleLaneGymMinigame(const FObjectInitializer& ObjectInitializer);
 
+
+public:
 };
 

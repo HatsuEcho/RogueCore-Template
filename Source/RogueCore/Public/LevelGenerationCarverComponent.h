@@ -80,5 +80,9 @@ public:
     UFUNCTION(BlueprintCallable)
     void AddCarverComponentToProceduralSetup();
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    int32 CarveOrder;
 };
 

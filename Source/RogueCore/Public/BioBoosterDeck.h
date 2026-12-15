@@ -7,6 +7,8 @@
 #include "RewardDispenserReward.h"
 #include "BioBoosterDeck.generated.h"
 
+class UPerkAsset;
+
 class UFSDSaveGame;
 class UPlayerCharacterData;
 
@@ -68,5 +70,12 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     UPlayerCharacterData* GetBelongsToCharacterData() const;
 
+
+public:
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    TArray<UPerkAsset*> GetPassivePerks() const;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TArray<UPerkAsset*> PassivePerks;
 };
 

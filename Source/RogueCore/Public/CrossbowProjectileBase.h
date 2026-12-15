@@ -10,6 +10,8 @@
 #include "Templates/SubclassOf.h"
 #include "CrossbowProjectileBase.generated.h"
 
+class UDamageAsset;
+
 class ACrossbowProjectileStuck;
 class UCrossbowProjectileMagnetic;
 class UCrossbowProjectileRicochet;
@@ -136,5 +138,12 @@ protected:
     UFUNCTION(BlueprintCallable)
     void ApplyDamageEffects(const FHitResult& HitResult, const FVector& RelativeLocation);
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    UDamageAsset* MainDamageAsset;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    UDamageAsset* SimpleDamageAsset;
 };
 

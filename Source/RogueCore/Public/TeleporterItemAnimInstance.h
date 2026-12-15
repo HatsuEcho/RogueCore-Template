@@ -27,5 +27,9 @@ public:
     UFUNCTION(BlueprintCallable)
     void SetState(const ETeleporterAnimState State);
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    bool IsFlat;
 };
 

@@ -33,7 +33,7 @@ APlayerCharacter* UAIFunctionLibrary::ConsiderChangingTarget(APlayerCharacter* C
     return NULL;
 }
 
-void UAIFunctionLibrary::AlertEnemy(APawn* Enemy) {
+void UAIFunctionLibrary::AlertEnemy(APawn* Enemy, const EEnemyAlertReason Reason) {
 }
 
 void UAIFunctionLibrary::AlertEnemiesInRange(UObject* WorldContextObject, FVector Origin, float Range, APawn* alerter) {

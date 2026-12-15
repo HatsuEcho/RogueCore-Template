@@ -179,7 +179,7 @@ public:
     UEnemyDescriptor();
 
     UFUNCTION(BlueprintCallable, BlueprintPure)
-    TSubclassOf<APawn> GetEnemyClass(UBiome* Biome) const;
+    TSubclassOf<APawn> GetEnemyClass() const;
     
     UFUNCTION(BlueprintCallable)
     static TArray<UEnemyDescriptor*> FindTagsForCheatMenu(EEnemyDescriptorCheatClass NewCheatTag);
@@ -193,5 +193,9 @@ public:
     UFUNCTION(BlueprintCallable)
     static TArray<UEnemyDescriptor*> FindAllDescriptorsForCheatMenu();
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    int32 MaximumAlive;
 };
 

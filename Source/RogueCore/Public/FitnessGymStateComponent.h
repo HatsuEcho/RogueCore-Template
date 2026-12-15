@@ -13,6 +13,8 @@
 #include "ValueChangedDelegateDelegate.h"
 #include "FitnessGymStateComponent.generated.h"
 
+class AOmegaBartender;
+
 class ABaseFitnessActivity;
 class APlayerCharacter;
 class UAnimSequence;
@@ -171,5 +173,12 @@ protected:
     UFUNCTION(BlueprintCallable)
     void AnimNotifyCheck(FName NotifyName);
     
+
+public:
+    UFUNCTION(BlueprintCallable, Reliable, Server)
+    void Server_StartWorkoutOfTheDay(AOmegaBartender* Bartender);
+
+    UFUNCTION(BlueprintCallable, Client, Reliable)
+    void Client_StopExercising();
 };
 

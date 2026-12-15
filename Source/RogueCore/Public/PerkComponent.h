@@ -145,5 +145,15 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     TArray<UPerkAsset*> GetPassivePerks() const;
 
+
+public:
+    UFUNCTION(BlueprintCallable)
+    void SetDeckPerks(const TArray<UPerkAsset*>& NewDeckPerks);
+
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    TArray<UPerkAsset*> GetDeckPerks() const;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, Transient, meta=(AllowPrivateAccess=true))
+    TArray<UPerkAsset*> DeckPerks;
 };
 

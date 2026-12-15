@@ -183,5 +183,7 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool CanEquipDeckIntoSlot(UBioBoosterDeck* InDeck, int32 InSlotIndex) const;
     
+
+public:
 };
 

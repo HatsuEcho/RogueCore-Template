@@ -19,7 +19,7 @@ bool URunFunctionLibrary::HavePlayerUnlockedRun(const UObject* WorldContext, con
     return false;
 }
 
-bool URunFunctionLibrary::HavePlayerUnlockedMutatedRuns(const UObject* WorldContext) {
+bool URunFunctionLibrary::HavePlayerUnlockedMutatedRuns(const UObject* WorldContext, const ERunDepth Depth) {
     return false;
 }
 

@@ -16,7 +16,13 @@
 #include "ItemIDInterface.h"
 #include "LoadoutItem.h"
 #include "Templates/SubclassOf.h"
+#include "BXEDamageEvent.h"
+#include "DamageParams.h"
+#include "Engine/NetSerialization.h"
 #include "Grenade.generated.h"
+
+class UDamageListenerComponent;
+class USoundBase;
 
 class AGrenade;
 class AItem;
@@ -171,5 +177,21 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsIgnoringSpawnActor() const;
 
+
+public:
+    UFUNCTION(BlueprintCallable)
+    void OnDamagedTarget(const FBXEDamageEvent& DamageEvent, const FDamageParams& DamageParams);
+
+    UFUNCTION(BlueprintCallable, NetMulticast, Unreliable)
+    void All_PlayDamagedEnemySounds(const TArray<FVector_NetQuantize>& Locations);
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    USoundBase* DamagedEnemySound;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    int32 MaximumDamagedEnemySounds;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, Transient, meta=(AllowPrivateAccess=true))
+    UDamageListenerComponent* DamageListener;
 };
 

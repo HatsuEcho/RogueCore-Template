@@ -8,6 +8,8 @@
 #include "AmmoDrivenWeapon.h"
 #include "DecalData.h"
 #include "Templates/SubclassOf.h"
+#include "BXEDamageEvent.h"
+#include "DamageParams.h"
 #include "FlameThrowerItem.generated.h"
 
 class UDamageAsset;
@@ -179,5 +181,9 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TWeakObjectPtr<UDamageAsset> ExplodingTargetsDamageAsset;
 
+
+public:
+    UFUNCTION(BlueprintCallable)
+    void OnDamageTrigger(const FBXEDamageEvent& dEvent, const FDamageParams& Params);
 };
 

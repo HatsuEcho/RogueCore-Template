@@ -2,6 +2,7 @@
 #include "CoreMinimal.h"
 #include "Templates/SubclassOf.h"
 #include "WindowWidget.h"
+#include "GeneratedRunForBiome.h"
 #include "TrophyWallMenuWidget.generated.h"
 
 class UBiome;
@@ -119,5 +120,15 @@ public:
     UFUNCTION(BlueprintCallable)
     int32 ClaimAllRewards();
     
+
+public:
+    UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
+    void Receive_GoToRun(const FGeneratedRunForBiome& InRun);
+
+    UFUNCTION(BlueprintCallable)
+    void HandleTrophyGoToRunRequested(UTrophyWallBiomeCardWidget* InCard, UTrophyWallBossTrophyWidget* InTrophy);
+
+    UFUNCTION(BlueprintCallable)
+    bool GoToTrophyRun(UBiome* InBiome, UEnemyID* InBoss);
 };
 

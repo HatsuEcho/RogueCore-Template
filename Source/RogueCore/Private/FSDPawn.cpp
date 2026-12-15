@@ -34,7 +34,7 @@ void AFSDPawn::StartFleeing(const FVector& fromLocation) {
 void AFSDPawn::SetSpawnId(const FEnemySpawnId NewId) {
 }
 
-void AFSDPawn::SetOverrideMaterial(UMaterialInterface* InOverrideMaterial) {
+void AFSDPawn::SetOverrideMaterial(UMaterialInterface* InOverrideMaterial, float InTransitionDuration) {
 }
 
 void AFSDPawn::SetOriginalMaterials() {

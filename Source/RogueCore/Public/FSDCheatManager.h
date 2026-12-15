@@ -278,8 +278,8 @@ public:
     UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))
     static void Cheat_Resources(UObject* WorldContextObject, float Amount);
     
-    UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))
-    static void Cheat_ResetIntelCampaign(UObject* WorldContextObject);
+    UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContext"))
+    static void Cheat_ResetIntelCampaign(const UObject* WorldContext);
     
     UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))
     static void Cheat_ResetEquippedUpgrades(UObject* WorldContextObject);
@@ -299,8 +299,8 @@ public:
     UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))
     static void Cheat_GenerateNewMissionSeed(UObject* WorldContextObject, bool Enabled);
     
-    UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))
-    static void Cheat_CompleteIntelCampaign(UObject* WorldContextObject);
+    UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContext"))
+    static void Cheat_CompleteIntelCampaign(const UObject* WorldContext);
     
     UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))
     static void Cheat_Campaign_Complete(UObject* WorldContextObject);
@@ -996,5 +996,21 @@ public:
     UFUNCTION(BlueprintCallable, Exec)
     void C_BuddhaMode(int32 ForceEnable);
 
+
+public:
+    UFUNCTION(BlueprintCallable, BlueprintPure=false)
+    void GetListOfTunnelConstructionNames(TArray<FString>& TunnelConstructionNames) const;
+
+    UFUNCTION(BlueprintCallable, Exec)
+    void C_UnlockAll_Vanity();
+
+    UFUNCTION(BlueprintCallable, Exec)
+    void C_ResetWorkoutOfTheDay();
+
+    UFUNCTION(BlueprintCallable, Exec)
+    void C_Mastery_ResetCosmeticSheetTokens();
+
+    UFUNCTION(BlueprintCallable, Exec)
+    void C_Mastery_AddCosmeticSheetTokens(int32 InAmount);
 };
 

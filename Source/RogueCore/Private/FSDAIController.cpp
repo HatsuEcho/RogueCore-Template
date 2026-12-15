@@ -45,3 +45,7 @@ AFSDPawn* AFSDAIController::GetFSDPawn() const {
     return NULL;
 }
 
+
+EEnemyAlertState AFSDAIController::GetAlertState() const {
+    return EEnemyAlertState::Stationary;
+}

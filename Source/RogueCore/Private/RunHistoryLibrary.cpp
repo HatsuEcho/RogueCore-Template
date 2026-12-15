@@ -16,3 +16,7 @@ FRunHistoryBasicCharacterStats URunHistoryLibrary::FindRunHistoryBasicCharacterS
 }
 
 
+
+FRunHistoryBasicCooperStats URunHistoryLibrary::GetCurrentRunCooperStats(const UObject* WorldContextObject) {
+    return FRunHistoryBasicCooperStats{};
+}

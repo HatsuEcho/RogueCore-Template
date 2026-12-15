@@ -1,7 +1,11 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "Objective.h"
+#include "Math/Color.h"
 #include "BXEBlueprintControlledObjective.generated.h"
+
+class UMaterialInterface;
+class UObject;
 
 class AActor;
 class AProceduralSetup;
@@ -73,5 +77,24 @@ public:
     UFUNCTION(BlueprintCallable)
     void AddSpawnedObjectiveActor(AActor* InSpawned);
     
+
+public:
+    UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))
+    static void SetExpeniteObjectiveAllowedSpawnRooms(const UObject* WorldContextObject, const TArray<int32>& RoomIDs);
+
+    UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
+    void SetElevatorCableLightMaterial(const UMaterialInterface* Material);
+
+    UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
+    void SetElevatorCableLightColor(const FLinearColor& Color);
+
+    UFUNCTION(BlueprintCallable)
+    void SetAllowedSpawnRooms(const TArray<int32>& RoomIDs);
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    TArray<int32> AllowedSpawnRooms;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TArray<TSoftClassPtr<UObjective>> ExpeniteObjectiveBlacklist;
 };
 

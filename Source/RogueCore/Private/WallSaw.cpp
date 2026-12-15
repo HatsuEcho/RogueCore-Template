@@ -25,7 +25,7 @@ void AWallSaw::OnRep_PosVel(const FSawFakeMoveState& NewPosVel) {
 void AWallSaw::OnDurationEnd() {
 }
 
-void AWallSaw::Initialize(FVector Direction) {
+void AWallSaw::Initialize(FVector Direction, AActor* Spawner) {
 }
 
 bool AWallSaw::HasJustHit(AActor* Enemy) {

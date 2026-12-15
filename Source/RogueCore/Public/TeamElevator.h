@@ -74,7 +74,7 @@ protected:
     UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
     void OnRepIsClosed();
     
-    UFUNCTION(BlueprintCallable, meta=(ScriptName="on_rep_is_closed_from_network"))
+    UFUNCTION(BlueprintCallable, meta=(ScriptName="OnRepClosedState"))
     void OnRep_IsClosed();
     
 public:

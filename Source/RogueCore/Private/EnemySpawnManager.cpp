@@ -76,3 +76,6 @@ void UEnemySpawnManager::SetQueueSpawnsAtLimit(const bool NewQueueSpawns) {
 void UEnemySpawnManager::OnRiftBossFightOver() {
 }
 
+
+void UEnemySpawnManager::OnInactiveEnemyAlerted() {
+}

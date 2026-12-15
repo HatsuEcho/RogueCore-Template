@@ -10,6 +10,7 @@
 #include "IRandRange.h"
 #include "RandInterval.h"
 #include "RandRange.h"
+#include "PlacementPointEnemy.h"
 #include "EncounterSettings.generated.h"
 
 class UCritterDescriptor;
@@ -99,5 +100,18 @@ public:
     
     UEncounterSettings();
 
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TArray<FPlacementPointEnemy> PlacementPointEnemies;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float PlacementPointConstructionChance;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float ShareOfPlacementPointsToUse;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float PlacementPointSpawnDistance;
 };
 

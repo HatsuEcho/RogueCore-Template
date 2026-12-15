@@ -17,5 +17,7 @@ public:
 
     UCaracterLevelCampaignRequirement();
 
+
+public:
 };
 

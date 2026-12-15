@@ -179,8 +179,8 @@ class UVictoryPose;
 class UWidgetInteractionComponent;
 class UZipLineStateComponent;
 
-UCLASS(Abstract, Blueprintable, Config=Engine)
-class ROGUECORE_API APlayerCharacter : public ACharacter, public IGameplayTagAssetInterface, public ITargetable, public IPlaySoundInterface {
+UCLASS(Abstract, Blueprintable, MinimalAPI, Config=Engine)
+class APlayerCharacter : public ACharacter, public IGameplayTagAssetInterface, public ITargetable, public IPlaySoundInterface {
     GENERATED_BODY()
 public:
     DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FStandingStillDelegate, APlayerCharacter*, InPlayer, bool, IsStandingStill);
@@ -1000,9 +1000,6 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     bool CanSalute;
 
-    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, ReplicatedUsing=OnRep_IsStandingDown, meta=(AllowPrivateAccess=true))
-    bool IsStandingDown;
-
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     bool InDanceRange;
 
@@ -1341,7 +1338,7 @@ public:
     void Server_AddImpulseToActor(AFSDPhysicsActor* Target, FVector_NetQuantize Impulse, FVector_NetQuantize Location, FVector_NetQuantize AngularImpulse);
     
     UFUNCTION(BlueprintCallable, Reliable, Server)
-    void Server_AddImpulse(const FVector_NetQuantizeNormal& Direction, float Force);
+    void Server_AddImpulse(const FVector_NetQuantizeNormal& Direction, float Force, bool cancelDownwardVelocity);
     
     UFUNCTION(BlueprintCallable, Reliable, Server)
     void Server_ActivateTemporaryBuff(UTemporaryBuff* buff);
@@ -1730,7 +1727,7 @@ public:
     void Client_OpenMinersManual();
     
     UFUNCTION(BlueprintCallable, Client, Reliable)
-    void Client_AddImpulse(const FVector_NetQuantizeNormal& Direction, float Force);
+    void Client_AddImpulse(const FVector_NetQuantizeNormal& Direction, float Force, bool cancelDownwardVelocity);
     
     UFUNCTION(BlueprintCallable, Client, Reliable)
     void Client_ActivateTemporaryBuff(UTemporaryBuff* buff);
@@ -1801,7 +1798,7 @@ public:
     void AddImpulseFromVector(const FVector& Vector);
     
     UFUNCTION(BlueprintCallable)
-    void AddImpulseFromDirectionAndForce(const FVector& Direction, float Force);
+    void AddImpulseFromDirectionAndForce(const FVector& Direction, float Force, bool cancelDownwardVelocity);
     
     UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
     void AddCloseFlare();
@@ -1863,5 +1860,32 @@ public:
     UFUNCTION(BlueprintCallable, NetMulticast, Reliable)
     void All_CheatStopMovement(bool shouldStop);
 
+
+public:
+    DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FIconAnnouncementDelegate, UTexture2D*, Icon, const FText&, Title, const FText&, Subtitle);
+
+    UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
+    void RemoveMovementLock(const UObject* Source);
+
+    UFUNCTION(BlueprintCallable)
+    void OnRep_MovementLocked();
+
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsStandingDown() const;
+
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsMovementLocked() const;
+
+    UFUNCTION(BlueprintAuthorityOnly, BlueprintCallable)
+    void AddMovementLock(const UObject* Source);
+
+    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FIconAnnouncementDelegate OnIconAnnouncement;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float ThrowPressBufferDuration;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, ReplicatedUsing=OnRep_MovementLocked, meta=(AllowPrivateAccess=true))
+    bool MovementLocked;
 };
 

@@ -68,5 +68,9 @@ public:
     UFUNCTION(BlueprintCallable)
     void AddCurrentRunToHistory(AFSDPlayerState* State);
     
+
+public:
+    UFUNCTION(BlueprintCallable)
+    bool GetParsedHistoryForPlayer(const int32 HistoryIndex, const int32 PlayerId, FParsedRunHistoryEntry& OutEntry);
 };
 

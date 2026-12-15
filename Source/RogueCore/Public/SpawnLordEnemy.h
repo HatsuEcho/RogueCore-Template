@@ -69,5 +69,9 @@ protected:
 
     // Fix for true pure virtual functions not being implemented
         virtual void GetOwnedGameplayTags(FGameplayTagContainer& TagContainer) const override { TagContainer = GameplayTags; }
+
+public:
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsHealing() const;
 };
 

@@ -473,3 +473,17 @@ ERunHazard UFSDSaveGame::GetLastSelectedRunHazard() const {
     return ERunHazard::None;
 }
 
+
+void UFSDSaveGame::SetServerListFilterPreferences(const FFSDServerListFilterPreferences& Preferences) {
+}
+
+void UFSDSaveGame::SetRememberServerListFilters(const bool Remember) {
+}
+
+FFSDServerListFilterPreferences UFSDSaveGame::GetServerListFilterPreferences() const {
+    return FFSDServerListFilterPreferences{};
+}
+
+bool UFSDSaveGame::CanRememberServerListFilters() const {
+    return false;
+}

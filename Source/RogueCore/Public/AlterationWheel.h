@@ -54,5 +54,9 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     TArray<UPrimaryMutator*> GetAlterations() const;
     
+
+public:
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    int32 GetHighlightedIndex() const;
 };
 

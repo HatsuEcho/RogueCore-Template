@@ -16,5 +16,9 @@ public:
     
     UDamageAsset();
 
+
+public:
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    float GetRadialRadius() const;
 };
 

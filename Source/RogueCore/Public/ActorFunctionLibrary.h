@@ -17,6 +17,7 @@
 #include "ECharacterState.h"
 #include "HeroInfo.h"
 #include "Templates/SubclassOf.h"
+#include "Sound/SoundBase.h"
 #include "ActorFunctionLibrary.generated.h"
 
 class AActor;
@@ -102,7 +103,7 @@ public:
     static UClass* LoadClass(TSoftClassPtr<UObject> SoftReference);
     
     UFUNCTION(BlueprintCallable)
-    static void KillActorWithEffects(AActor* Actor, USceneComponent* visualsToHide, USoundCue* deathSound, UFXSystemAsset* deathParticles, float particleScale, UPathfinderCollisionComponent* pathColliderToDisable);
+    static void KillActorWithEffects(AActor* Actor, USceneComponent* visualsToHide, USoundBase* deathSound, UFXSystemAsset* deathParticles, float particleScale, UPathfinderCollisionComponent* pathColliderToDisable);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     static bool IsWeakPoint(UFSDPhysicalMaterial* Material);

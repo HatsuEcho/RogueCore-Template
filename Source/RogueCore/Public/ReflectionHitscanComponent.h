@@ -2,6 +2,7 @@
 #include "CoreMinimal.h"
 #include "HitscanBaseComponent.h"
 #include "ReflectiveHitscanHit.h"
+#include "DamageInstance.h"
 #include "ReflectionHitscanComponent.generated.h"
 
 class UTerrainType;
@@ -40,5 +41,9 @@ protected:
     UFUNCTION(BlueprintCallable, NetMulticast, Unreliable)
     void All_ShowHit(const FReflectiveHitscanHit& Hit);
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    TArray<FDamageInstance> damageInstances;
 };
 

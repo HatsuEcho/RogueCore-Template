@@ -72,7 +72,7 @@ protected:
     
 public:
     UFUNCTION(BlueprintCallable, Reliable, Server)
-    void Server_ReadyUp_SetIsReady();
+    void Server_ReadyUp_SetIsReady(const bool IsReady);
     
     UFUNCTION(BlueprintCallable, Reliable, Server)
     void Server_ApplyUnlocksToPlayer(const TArray<FBXEUnlockInstance>& inUnlocks, const FItemSlotIndex InSlot);
@@ -104,7 +104,7 @@ public:
     static UBXEPlayerStateComponent* GetLocalBXEPlayerState(const UObject* WorldContext);
     
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContext"))
-    TArray<FBXEUnlockInstance> GetCurrentUnlocks(UObject* WorldContext) const;
+    TArray<FBXEUnlockInstance> GetCurrentUnlocks(const UObject* WorldContext) const;
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     TArray<FBXEUnlockInstance> GetAllUnlocksInSlot(FItemSlotIndex InSlot) const;
@@ -136,7 +136,7 @@ public:
     TArray<UBXEUnlockCollection*> Cheat_GatherNegotiationCollections();
     
     UFUNCTION(BlueprintCallable, Reliable, Server)
-    void Cheat_ApplyUnlockToPlayer(UBXEUnlockBase* InUnlock, FItemSlotIndex InSlot, const TArray<UBXEAttributeUnlock*>& Attributes);
+    void Cheat_ApplyUnlockToPlayer(UBXEUnlockBase* InUnlock, UBXEUnlockRarity* UnlockRarity, FItemSlotIndex InSlot, const TArray<UBXEAttributeUnlock*>& Attributes);
     
     UFUNCTION(BlueprintCallable, Reliable, Server)
     void Cheat_ApplyParsedBuildToPlayer(const FBXEImportedBuild& Build, bool bReplaceExisting);

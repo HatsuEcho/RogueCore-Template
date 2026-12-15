@@ -14,5 +14,7 @@ public:
     TArray<FGuid> EnhancementIDs;
     
     ROGUECORE_API FEnhancementEquipEntry();
+
+public:
 };
 

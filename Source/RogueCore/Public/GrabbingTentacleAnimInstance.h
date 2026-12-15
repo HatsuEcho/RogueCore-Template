@@ -15,5 +15,9 @@ protected:
 public:
     UGrabbingTentacleAnimInstance();
 
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    bool IsHolding;
 };
 

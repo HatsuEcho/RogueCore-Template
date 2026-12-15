@@ -494,7 +494,7 @@ public:
     void MarkHasSeenInfoScreen();
     
     UFUNCTION(BlueprintCallable)
-    void LoadSaveGame(UFSDSaveGame* toLoad);
+    bool LoadSaveGame(UFSDSaveGame* toLoad);
     
     UFUNCTION(BlueprintCallable, BlueprintPure)
     bool IsNextRamrodSpawnInVrCryoBed() const;
@@ -629,5 +629,7 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
     EPlayerStageEndLocation LocalPlayerEndLocationFallback;
 
+
+public:
 };
 

@@ -5,7 +5,15 @@
 #include "Blueprint/UserWidget.h"
 #include "ETrophyWallTrophyState.h"
 #include "TrophyWallBossDisplay.h"
+#include "ERunHazard.h"
+#include "ERunMode.h"
+#include "ETrophyWallTrophyAvailability.h"
+#include "GeneratedRunForBiome.h"
 #include "TrophyWallBossTrophyWidget.generated.h"
+
+class UImage;
+class UVerticalBox;
+class UWidget;
 
 class UBiome;
 class UButton;
@@ -176,5 +184,111 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     UBiome* GetBiome() const;
     
+
+public:
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsMissionNotAvailable() const;
+
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsLocked() const;
+
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsEliteKilled() const;
+
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool IsClearanceNeeded() const;
+
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    FGeneratedRunForBiome GetTrophyRun() const;
+
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    ERunHazard GetHighestHazard() const;
+
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    ERunMode GetFastestRunMode() const;
+
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    FText GetClearanceLevelName() const;
+
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    ETrophyWallTrophyAvailability GetAvailability() const;
+
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    bool CanGoToRun() const;
+
+    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FTrophyWallBossTrophyDelegate OnGoToRunRequested;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TSoftObjectPtr<USoundBase> GoToRunHoverSound;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float GoToRunHoverVolume;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FLinearColor GoToRunGlowColor;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TSoftObjectPtr<UTexture2D> ThreatLevelIcon;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TSoftObjectPtr<UTexture2D> AssaultPaceIcon;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FVector2D RecordIconSize;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float RecordIconSpacing;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FLinearColor RecordIconColor;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FText GoToRunToolTipFormat;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FText MissionNotAvailableToolTipFormat;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FText ClearanceNeededToolTipFormat;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FText ClearanceNeededUnknownToolTipFormat;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FText RecordsToolTipFormat;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FText RiftEnhancedRecordsToolTipFormat;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TMap<ERunMode, FText> AssaultPaceNames;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, Transient, meta=(AllowPrivateAccess=true))
+    UImage* Image_MissionNotAvailable;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, Transient, meta=(AllowPrivateAccess=true))
+    UWidget* Size_Box;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, Transient, meta=(AllowPrivateAccess=true))
+    UImage* Glow_Image;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, Transient, meta=(AllowPrivateAccess=true))
+    UImage* Frame_Locked;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, Transient, meta=(AllowPrivateAccess=true))
+    UImage* Image_ClearanceNeeded;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, Transient, meta=(AllowPrivateAccess=true))
+    UVerticalBox* ThreatLevelBox;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, Transient, meta=(AllowPrivateAccess=true))
+    UVerticalBox* AssaultPaceBox;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Instanced, Transient, meta=(AllowPrivateAccess=true))
+    UWidget* RiftEnhancedIcon;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    FGeneratedRunForBiome TrophyRun;
 };
 

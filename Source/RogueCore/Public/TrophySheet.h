@@ -5,6 +5,8 @@
 #include "TrophyBiomeReward.h"
 #include "TrophyMilestoneReward.h"
 #include "TrophySheetBoss.h"
+#include "ERunHazard.h"
+#include "ERunMode.h"
 #include "TrophySheet.generated.h"
 
 class UBiome;
@@ -102,5 +104,18 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContext"))
     bool CanClaimBiomeCompletionReward(const UObject* WorldContext, const UBiome* Biome) const;
     
+
+public:
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContext"))
+    bool IsEliteKilled(const UObject* WorldContext, const UBiome* Biome, const UEnemyID* Boss) const;
+
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContext"))
+    ERunHazard GetHighestHazard(const UObject* WorldContext, const UBiome* Biome, const UEnemyID* Boss) const;
+
+    UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContext"))
+    ERunMode GetFastestRunMode(const UObject* WorldContext, const UBiome* Biome, const UEnemyID* Boss) const;
+
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    ERunBossType FindBossType(const UEnemyID* Boss) const;
 };
 

@@ -1,5 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
+#include "GameplayTagContainer.h"
 #include "WeightedTunnelConstruction.generated.h"
 
 class ATunnelConstruction;
@@ -18,5 +19,9 @@ public:
     float SpawnWeight;
     
     ROGUECORE_API FWeightedTunnelConstruction();
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FGameplayTagContainer Tags;
 };
 

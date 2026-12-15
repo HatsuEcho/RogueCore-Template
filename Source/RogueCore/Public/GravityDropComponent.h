@@ -29,5 +29,12 @@ protected:
     UFUNCTION(BlueprintCallable)
     void OnRep_IsDropping();
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float UprightAtDropProgress;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Replicated, meta=(AllowPrivateAccess=true))
+    FVector HorizontalVelocity;
 };
 

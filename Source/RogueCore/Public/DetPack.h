@@ -5,6 +5,8 @@
 #include "EInputKeys.h"
 #include "DetPack.generated.h"
 
+class UDamageAsset;
+
 class ADetPackItem;
 class APlayerCharacter;
 class UExplosionComponent;
@@ -92,5 +94,9 @@ public:
     UFUNCTION(BlueprintCallable)
     void OnDetPackDeath(UHealthComponentBase* HealthComponent);
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    UDamageAsset* DamageAsset;
 };
 

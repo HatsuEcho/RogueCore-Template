@@ -24,5 +24,7 @@ public:
     
     UCampaignNotification();
 
+
+public:
 };
 

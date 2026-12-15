@@ -64,5 +64,9 @@ public:
     float RejoinWaitSeconds;
     
     ROGUECORE_API FRunContinuationSettings();
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    float MigrationMinimumPromptSeconds;
 };
 

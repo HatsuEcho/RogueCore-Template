@@ -40,3 +40,15 @@ int32 UTerrainFunctionLibrary::CountDebrisInSphere(UObject* WorldContextObject, 
 }
 
 
+
+TArray<AActor*> UTerrainFunctionLibrary::SpawnActorsOnSurfaceAroundLocation(UObject* WorldContextObject, TSubclassOf<AActor> ActorClass, FVector Location, FVector NormalHint, float Radius, int32 count, float SurfaceOffset, AActor* Owner, APawn* Instigator) {
+    return TArray<AActor*>();
+}
+
+bool UTerrainFunctionLibrary::PredictLandingPoint(UObject* WorldContextObject, FVector Start, FVector LaunchVelocity, FVector& OutLocation, FVector& OutNormal, float MaxSimTime, float GravityZ) {
+    return false;
+}
+
+TArray<FTransform> UTerrainFunctionLibrary::GetSurfaceTransformsAroundLocation(UObject* WorldContextObject, FVector Location, FVector NormalHint, float Radius, int32 count, float SurfaceOffset) {
+    return TArray<FTransform>();
+}

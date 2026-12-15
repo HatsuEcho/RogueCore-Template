@@ -334,5 +334,12 @@ public:
     UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
     TSubclassOf<UItemGadgetWidget> GadgetWidget;
 
+
+public:
+    UFUNCTION(BlueprintCallable, BlueprintImplementableEvent)
+    void OnOverheatEnd();
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    float TemperatureAtLastOverheat;
 };
 

@@ -74,3 +74,11 @@ void UBarSubSystem::AddCalories(const UObject* InWorldContextObject, int32 Amoun
 }
 
 
+
+bool UBarSubSystem::TryPayForBeer(UObject* InWorldContextObject, UDrinkableDataAsset* Drink) {
+    return false;
+}
+
+int32 UBarSubSystem::GetMerits(const UObject* InWorldContextObject) {
+    return 0;
+}

@@ -32,5 +32,9 @@ public:
     TArray<FGuid> WeaponsReceivedInActiveRun;
     
     ROGUECORE_API FIntelCampaignSave();
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FGuid ActiveRunId;
 };
 

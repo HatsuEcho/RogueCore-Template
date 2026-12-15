@@ -7,7 +7,7 @@ ACaveWorm::ACaveWorm(const FObjectInitializer& ObjectInitializer) : Super(Object
     this->SearchChunksInterval = -1.00f;
 }
 
-AResourceChunk* ACaveWorm::SpawnResource(UObject* WorldContext, UResourceData* Data, float Size, FTransform Transform, FVector Impulse, FVector DropOffset) {
+AResourceChunk* ACaveWorm::SpawnResource(UObject* WorldContext, UResourceData* Data, float Size, FTransform Transform, FVector Impulse, FVector DropOffset, EResourceSpawnSource SpawnSource) {
     return NULL;
 }
 

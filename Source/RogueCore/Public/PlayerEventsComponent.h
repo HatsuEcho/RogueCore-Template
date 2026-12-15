@@ -6,6 +6,8 @@
 #include "PlayerEventRadiationBoilPop.h"
 #include "PlayerEventsComponent.generated.h"
 
+class AItem;
+
 class AActor;
 class AAmmoDrivenWeapon;
 class AGrenade;
@@ -79,5 +81,11 @@ public:
     UFUNCTION(BlueprintCallable, NetMulticast, Reliable)
     void BroadcastActivatedDataTerminal(AActor* TerminalActor);
     
+
+public:
+    DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FItemOverheatedDelegate, AItem*, Item, APlayerCharacter*, OverheatingCharacter);
+
+    UPROPERTY(BlueprintAssignable, BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FItemOverheatedDelegate OnItemOverheated;
 };
 

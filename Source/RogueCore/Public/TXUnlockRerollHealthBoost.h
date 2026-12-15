@@ -24,5 +24,9 @@ public:
     FTXPlayerInfo player_info;
     
     ROGUECORE_API FTXUnlockRerollHealthBoost();
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    int32 count;
 };
 

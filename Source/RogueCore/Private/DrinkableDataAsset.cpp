@@ -75,3 +75,7 @@ bool UDrinkableDataAsset::AreSpecialDrinksUnlocked(UObject* WorldContext) {
 }
 
 
+
+int32 UDrinkableDataAsset::GetMeritCost() const {
+    return 0;
+}

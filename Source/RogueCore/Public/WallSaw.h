@@ -66,7 +66,7 @@ protected:
     
 public:
     UFUNCTION(BlueprintCallable)
-    void Initialize(FVector Direction);
+    void Initialize(FVector Direction, AActor* Spawner);
     
 protected:
     UFUNCTION(BlueprintCallable)

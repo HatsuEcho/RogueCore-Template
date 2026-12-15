@@ -302,11 +302,12 @@ void URunManager::ClearRun() {
 void URunManager::CheatPrintStages() {
 }
 
-bool URunManager::Cheat_DroneApplyUnlock(UBXEUnlockBase* InUnlock) {
+bool URunManager::Cheat_DroneApplyUnlock(const UBXEUnlockBase* Unlock, const UBXEUnlockRarity* Rarity) {
     return false;
 }
 
-void URunManager::BeginNegotiation(UUnlockCollectionTag* InCollectionTag, int32 OverrideSeed) {
+bool URunManager::BeginNegotiation(UUnlockCollectionTag* InCollectionTag, int32 OverrideSeed) {
+    return false;
 }
 
 void URunManager::ArtifactDispensed() {
@@ -351,3 +352,6 @@ void URunManager::CheatAddBossRiskVectors(const TArray<URiskVector*>& RiskVector
 void URunManager::AddRerollTokens(const int32 Amount) {
 }
 
+
+void URunManager::SetActiveRunHazard(const ERunHazard Hazard) {
+}

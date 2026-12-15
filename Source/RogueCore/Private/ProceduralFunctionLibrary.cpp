@@ -4,7 +4,7 @@
 UProceduralFunctionLibrary::UProceduralFunctionLibrary() {
 }
 
-void UProceduralFunctionLibrary::SpawnTerrainImpact(UObject* WorldContextObject, UFXSystemAsset* particle, const FVector& Location, FRotator Rotation) {
+void UProceduralFunctionLibrary::SpawnTerrainImpact(UObject* WorldContextObject, UFXSystemAsset* particle, const FVector& Location, const FRotator Rotation, const ENCPoolMethod PoolMethod) {
 }
 
 FString UProceduralFunctionLibrary::GetProceduralSetupAssetName(const TSoftClassPtr<AProceduralSetup>& ProceduralSetup) {

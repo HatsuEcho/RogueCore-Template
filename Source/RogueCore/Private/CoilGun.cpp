@@ -106,3 +106,6 @@ void ACoilGun::All_AdjustTrail_Implementation(ACoilgunWeaponTrail* Trail, float 
 }
 
 
+
+void ACoilGun::OnDamageTrigger(const FBXEDamageEvent& dEvent, const FDamageParams& Params) {
+}

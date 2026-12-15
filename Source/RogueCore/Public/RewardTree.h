@@ -53,5 +53,12 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     UResourceData* GetBuyToken() const;
 
+
+public:
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    int32 GetTotalTokenCost() const;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    int32 UnlockAtPlayerRank;
 };
 

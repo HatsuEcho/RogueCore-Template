@@ -26,6 +26,7 @@ public:
 
     UFriendlyHealthComponent(const FObjectInitializer& ObjectInitializer);
 
+    UFUNCTION(BlueprintCallable, BlueprintPure)
     virtual float GetMaxHealth() const override;
     
 };

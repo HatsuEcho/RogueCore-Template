@@ -34,7 +34,7 @@ UEnemyDescriptor::UEnemyDescriptor() {
     this->CheatTag = EEnemyDescriptorCheatTag::RC;
 }
 
-TSubclassOf<APawn> UEnemyDescriptor::GetEnemyClass(UBiome* Biome) const {
+TSubclassOf<APawn> UEnemyDescriptor::GetEnemyClass() const {
     return NULL;
 }
 

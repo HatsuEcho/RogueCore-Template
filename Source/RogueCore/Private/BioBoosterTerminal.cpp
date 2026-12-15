@@ -1,4 +1,5 @@
 #include "BioBoosterTerminal.h"
+#include "Net/UnrealNetwork.h"
 //CROSS-MODULE INCLUDE V2: -ModuleName=Engine -ObjectName=SceneComponent -FallbackName=SceneComponent
 //CROSS-MODULE INCLUDE V2: -ModuleName=Engine -ObjectName=SkeletalMeshComponent -FallbackName=SkeletalMeshComponent
 //CROSS-MODULE INCLUDE V2: -ModuleName=UMG -ObjectName=WidgetComponent -FallbackName=WidgetComponent
@@ -45,3 +46,15 @@ bool ABioBoosterTerminal::GetIsInterfaceVisible() const {
 }
 
 
+
+void ABioBoosterTerminal::OnRep_ActiveVialCount() {
+}
+
+void ABioBoosterTerminal::OnMatchEnded() {
+}
+
+void ABioBoosterTerminal::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const {
+    Super::GetLifetimeReplicatedProps(OutLifetimeProps);
+    
+    DOREPLIFETIME(ABioBoosterTerminal, ActiveVialCount);
+}

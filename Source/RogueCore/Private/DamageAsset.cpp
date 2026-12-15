@@ -5,3 +5,7 @@ UDamageAsset::UDamageAsset() {
 }
 
 
+
+float UDamageAsset::GetRadialRadius() const {
+    return 0.0f;
+}

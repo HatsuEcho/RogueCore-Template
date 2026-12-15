@@ -22,5 +22,9 @@ public:
     FString screen_res;
     
     ROGUECORE_API FTXGameSessionStart();
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    FString graphics_api;
 };
 

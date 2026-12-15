@@ -3,6 +3,7 @@
 //CROSS-MODULE INCLUDE V2: -ModuleName=CoreUObject -ObjectName=Vector -FallbackName=Vector
 #include "Math/Vector.h"
 //CROSS-MODULE INCLUDE V2: -ModuleName=Engine -ObjectName=BlueprintFunctionLibrary -FallbackName=BlueprintFunctionLibrary
+#include "EEnemyAlertReason.h"
 #include "AIFunctionLibrary.generated.h"
 
 class AActor;
@@ -42,7 +43,7 @@ public:
     static APlayerCharacter* ConsiderChangingTarget(APlayerCharacter* CurrentTarget, AActor* From, float MaxDistance, bool MustBeAlive, bool MustBeUnparalyzed, bool CurrentTargetMustBeAlive, bool IsFlying);
     
     UFUNCTION(BlueprintCallable)
-    static void AlertEnemy(APawn* Enemy);
+    static void AlertEnemy(APawn* Enemy, const EEnemyAlertReason Reason);
     
     UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContextObject"))
     static void AlertEnemiesInRange(UObject* WorldContextObject, FVector Origin, float Range, APawn* alerter);

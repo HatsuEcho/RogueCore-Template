@@ -34,5 +34,12 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     FText GetDisplayText() const;
 
+
+public:
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    EItemUpgradeNumberTransformType GetDisplayTransform() const;
+
+    UFUNCTION(BlueprintCallable, BlueprintPure)
+    static FText FormatValue(const EItemUpgradeNumberTransformType Transform, const float Value);
 };
 

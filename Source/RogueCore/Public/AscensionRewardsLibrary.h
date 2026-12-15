@@ -4,6 +4,8 @@
 #include "ClaimableRewardEntry.h"
 #include "AscensionRewardsLibrary.generated.h"
 
+class UPlayerCharacterID;
+
 class APlayerController;
 class UObject;
 
@@ -14,7 +16,7 @@ public:
     UAscensionRewardsLibrary();
 
     UFUNCTION(BlueprintCallable, BlueprintPure, meta=(WorldContext="WorldContext"))
-    static bool HasPendingAscensionRewards(UObject* WorldContext);
+    static bool HasPendingAscensionRewards(UObject* WorldContext, UPlayerCharacterID* OptionalID);
     
     UFUNCTION(BlueprintCallable, meta=(WorldContext="WorldContext"))
     static bool ClaimAscensionRewards(UObject* WorldContext, APlayerController* PlayerController, TArray<FClaimableRewardEntry>& OutRewards, bool& OutFirstAscension);

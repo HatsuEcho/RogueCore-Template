@@ -95,7 +95,7 @@ public:
 
     AGuardianAbilityItem(const FObjectInitializer& ObjectInitializer);
 
-    UFUNCTION(BlueprintCallable, Server, Unreliable)
+    UFUNCTION(BlueprintCallable, Reliable, Server)
     void Server_ToggleAura(bool Active, FVector_NetQuantize Origin, FRotator Rotation);
     
     UFUNCTION(BlueprintCallable, Server, Unreliable)

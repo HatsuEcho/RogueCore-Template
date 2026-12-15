@@ -26,5 +26,12 @@ public:
     UFUNCTION(BlueprintCallable)
     void SetMaxTime(const float Time);
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    FVector ExpenitePotTranslation;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    FVector ExpenitePotScale3D;
 };
 

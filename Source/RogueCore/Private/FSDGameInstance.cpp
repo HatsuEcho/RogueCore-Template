@@ -146,7 +146,8 @@ void UFSDGameInstance::MarkHasSeenNarrativeVideo() {
 void UFSDGameInstance::MarkHasSeenInfoScreen() {
 }
 
-void UFSDGameInstance::LoadSaveGame(UFSDSaveGame* toLoad) {
+bool UFSDGameInstance::LoadSaveGame(UFSDSaveGame* toLoad) {
+    return false;
 }
 
 bool UFSDGameInstance::IsNextRamrodSpawnInVrCryoBed() const {

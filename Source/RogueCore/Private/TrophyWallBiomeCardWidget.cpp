@@ -74,3 +74,6 @@ UBiome* UTrophyWallBiomeCardWidget::GetBiome() const {
 }
 
 
+
+void UTrophyWallBiomeCardWidget::HandleTrophyGoToRunRequested(UTrophyWallBossTrophyWidget* InTrophy) {
+}

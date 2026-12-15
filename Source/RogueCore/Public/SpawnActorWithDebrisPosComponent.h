@@ -62,5 +62,18 @@ public:
     UFUNCTION(BlueprintCallable)
     void BroadcastSpawnDuringGeneration();
 
+
+public:
+    UFUNCTION(BlueprintCallable)
+    TArray<AActor*> SpawnReservedActors(const int32 Amount);
+
+    UFUNCTION(BlueprintCallable)
+    bool ReservePlacements(const int32 Amount, const int32 AllowedChecks, const TSubclassOf<AActor> ActorClass, const AProceduralSetup* Setup, const float Radius, const UDebrisPositioning* Positioning, const TArray<FVector>& LocationsToAvoid, const UCurveFloat* AvoidCostCurve);
+
+    UFUNCTION(BlueprintCallable)
+    int32 DrawGenerationRandomIndex(const int32 count);
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    TSubclassOf<AActor> ReservedActorClass;
 };
 

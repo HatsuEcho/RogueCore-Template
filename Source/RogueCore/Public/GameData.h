@@ -378,5 +378,9 @@ public:
     UFUNCTION(BlueprintCallable, BlueprintPure)
     void GetAllBioBoosterDecks(TArray<UBioBoosterDeck*>& OutDecks) const;
 
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TArray<URewardTree*> CosmeticSheets;
 };
 

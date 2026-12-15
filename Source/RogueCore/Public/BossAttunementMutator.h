@@ -47,5 +47,12 @@ public:
     
     UBossAttunementMutator();
 
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TArray<FRandRange> SpawnIntervalPerPlayerCount;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    bool bWaitForAllCrystalsCleared;
 };
 

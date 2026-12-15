@@ -25,5 +25,9 @@ protected:
     UFUNCTION(BlueprintCallable)
     TArray<FUnlockWithRarityIdentifier> GetRaritySortedUnlocks();
     
+
+public:
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, meta=(AllowPrivateAccess=true))
+    TSet<UBXEUnlockBase*> PrototypeUnlocks;
 };
 

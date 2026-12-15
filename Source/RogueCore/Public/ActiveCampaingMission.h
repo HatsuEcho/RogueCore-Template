@@ -16,5 +16,7 @@ public:
     int32 missionSeed;
     
     ROGUECORE_API FActiveCampaingMission();
+
+public:
 };
 

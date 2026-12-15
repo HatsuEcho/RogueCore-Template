@@ -4,7 +4,10 @@
 #include "DelegateDelegate.h"
 #include "RunState.h"
 #include "RunStatistics.h"
+#include "Math/Color.h"
 #include "BXEGameStateComponent.generated.h"
+
+class UMaterialInterface;
 
 UCLASS(Blueprintable, ClassGroup=Custom, meta=(BlueprintSpawnableComponent))
 class ROGUECORE_API UBXEGameStateComponent : public UActorComponent {
@@ -48,5 +51,18 @@ private:
     UFUNCTION(BlueprintCallable)
     void OnRep_RunState();
     
+
+public:
+    UFUNCTION(BlueprintCallable)
+    void OnRepElevatorCableLights();
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, ReplicatedUsing=OnRepElevatorCableLights, meta=(AllowPrivateAccess=true))
+    UMaterialInterface* ElevatorCableLightMaterial;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, ReplicatedUsing=OnRepElevatorCableLights, meta=(AllowPrivateAccess=true))
+    FLinearColor ElevatorCableLightColor;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, ReplicatedUsing=OnRepElevatorCableLights, meta=(AllowPrivateAccess=true))
+    bool HasElevatorCableLightColor;
 };
 

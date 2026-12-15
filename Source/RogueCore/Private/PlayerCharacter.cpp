@@ -168,7 +168,6 @@ APlayerCharacter::APlayerCharacter(const FObjectInitializer& ObjectInitializer) 
     this->CanChangeItems = true;
     this->CanMine = true;
     this->CanSalute = true;
-    this->IsStandingDown = false;
     this->InDanceRange = false;
     this->IsDancing = false;
     this->CanUseUsables = true;
@@ -439,7 +438,7 @@ void APlayerCharacter::Server_AddToTraceQueue_Implementation(ADamageEnhancer* Ta
 void APlayerCharacter::Server_AddImpulseToActor_Implementation(AFSDPhysicsActor* Target, FVector_NetQuantize Impulse, FVector_NetQuantize Location, FVector_NetQuantize AngularImpulse) {
 }
 
-void APlayerCharacter::Server_AddImpulse_Implementation(const FVector_NetQuantizeNormal& Direction, float Force) {
+void APlayerCharacter::Server_AddImpulse_Implementation(const FVector_NetQuantizeNormal& Direction, float Force, bool cancelDownwardVelocity) {
 }
 
 void APlayerCharacter::Server_ActivateTemporaryBuff_Implementation(UTemporaryBuff* buff) {
@@ -852,7 +851,7 @@ void APlayerCharacter::Client_ResetAbilityButtons_Implementation() {
 void APlayerCharacter::Client_OpenMinersManual_Implementation() {
 }
 
-void APlayerCharacter::Client_AddImpulse_Implementation(const FVector_NetQuantizeNormal& Direction, float Force) {
+void APlayerCharacter::Client_AddImpulse_Implementation(const FVector_NetQuantizeNormal& Direction, float Force, bool cancelDownwardVelocity) {
 }
 
 void APlayerCharacter::Client_ActivateTemporaryBuff_Implementation(UTemporaryBuff* buff) {
@@ -919,7 +918,7 @@ void APlayerCharacter::AddImpulseToActor(AFSDPhysicsActor* Target, FVector_NetQu
 void APlayerCharacter::AddImpulseFromVector(const FVector& Vector) {
 }
 
-void APlayerCharacter::AddImpulseFromDirectionAndForce(const FVector& Direction, float Force) {
+void APlayerCharacter::AddImpulseFromDirectionAndForce(const FVector& Direction, float Force, bool cancelDownwardVelocity) {
 }
 
 void APlayerCharacter::AddCloseFlare() {
@@ -938,13 +937,13 @@ void APlayerCharacter::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Out
     DOREPLIFETIME(APlayerCharacter, bIsWorkingout);
     DOREPLIFETIME(APlayerCharacter, HeadLightOn);
     DOREPLIFETIME(APlayerCharacter, isUsing);
-    DOREPLIFETIME(APlayerCharacter, IsStandingDown);
     DOREPLIFETIME(APlayerCharacter, IsDancing);
     DOREPLIFETIME(APlayerCharacter, DanceMove);
     DOREPLIFETIME(APlayerCharacter, PlayerIsLeavingInDroppod);
     DOREPLIFETIME(APlayerCharacter, StageEndLocation);
     DOREPLIFETIME(APlayerCharacter, VictoryPose);
     DOREPLIFETIME(APlayerCharacter, StandDownState);
+    DOREPLIFETIME(APlayerCharacter, MovementLocked);
 }
 
 
@@ -978,3 +977,20 @@ void APlayerCharacter::All_OnCharacterUsedWallJump_Implementation(APlayerCharact
 void APlayerCharacter::All_CheatStopMovement_Implementation(bool shouldStop) {
 }
 
+
+void APlayerCharacter::RemoveMovementLock(const UObject* Source) {
+}
+
+void APlayerCharacter::OnRep_MovementLocked() {
+}
+
+bool APlayerCharacter::IsStandingDown() const {
+    return false;
+}
+
+bool APlayerCharacter::IsMovementLocked() const {
+    return false;
+}
+
+void APlayerCharacter::AddMovementLock(const UObject* Source) {
+}

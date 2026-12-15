@@ -8,7 +8,7 @@ UPrimaryMutator::UPrimaryMutator() {
     this->CompletionStat = NULL;
 }
 
-TArray<URiskVector*> UPrimaryMutator::GetRiskVectors() {
+TArray<URiskVector*> UPrimaryMutator::GetRiskVectors() const {
     return TArray<URiskVector*>();
 }
 

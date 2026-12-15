@@ -168,5 +168,15 @@ public:
     UFUNCTION(BlueprintCallable)
     void OnRiftBossFightOver();
 
+
+public:
+    UFUNCTION(BlueprintCallable)
+    void OnInactiveEnemyAlerted();
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    TArray<APawn*> InactiveEnemies;
+
+    UPROPERTY(BlueprintReadWrite, EditAnywhere, Transient, meta=(AllowPrivateAccess=true))
+    TSet<AActor*> EnemiesNotRequeued;
 };
 

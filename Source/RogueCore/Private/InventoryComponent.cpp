@@ -212,3 +212,20 @@ bool UInventoryComponent::CanDropItem(AItem* Item) {
     return false;
 }
 
+
+void UInventoryComponent::SwapItemSlots(const int32 SlotA, const int32 SlotB) {
+}
+
+void UInventoryComponent::Server_SwapItemSlots_Implementation(const int32 SlotA, const int32 SlotB) {
+}
+
+void UInventoryComponent::Client_SetItemSlot_Implementation(const int32 Slot, const FItemSlot& Content, AActor* SelectableActor) {
+}
+
+bool UInventoryComponent::CanSwapItemSlots(const int32 SlotA, const int32 SlotB) const {
+    return false;
+}
+
+bool UInventoryComponent::CanReorderItemSlots() const {
+    return false;
+}

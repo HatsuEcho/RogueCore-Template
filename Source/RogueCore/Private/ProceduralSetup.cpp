@@ -288,3 +288,6 @@ void AProceduralSetup::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Out
 }
 
 
+
+void AProceduralSetup::RunMainPassItemCallbacks() {
+}
